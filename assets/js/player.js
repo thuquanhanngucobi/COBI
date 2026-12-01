@@ -230,7 +230,7 @@
     bindKeys();
     window.addEventListener('resize', fit);
     if (window.ResizeObserver) new ResizeObserver(fit).observe(wrap);
-    document.addEventListener('fullscreenchange', function () { setTimeout(fit, 80); });
+    document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && !AUDIENCE) exitFull(); setTimeout(fit, 80); });
     window.addEventListener('beforeunload', function () { if (audWin && !audWin.closed) { try { audWin.close(); } catch (e) { } } });
 
     var start = parseInt((location.hash || '').slice(1), 10);
@@ -346,12 +346,10 @@
   }
   function buildSidebar() {
     var back = document.body.dataset.back || '../../index.html';
-    side.innerHTML = '<div class="sh0"><a href="' + back + '" title="Về danh sách bài">← Danh sách</a></div>' +
-      '<div class="pvhead"><div class="lbl">Slide tiếp theo</div><div class="nxt thf"><div class="thi st" id="nextBox"></div></div>' +
-      '<div class="clk"><div><small>Giờ</small><b id="clockEl">--:--</b></div><div><small>Đã dạy</small><b id="elapsedEl">00:00</b></div>' +
-      '<div class="ctl"><button class="chip" id="elPause">⏸</button><button class="chip" id="elReset">↺</button></div></div>' +
-      '<button class="chip" id="pvOff" style="width:100%;margin-top:8px">Tắt chế độ GV</button></div>';
-    nextBox = $('#nextBox', side); clockEl = $('#clockEl', side); elapsedEl = $('#elapsedEl', side);
+    side.innerHTML = '<div class="sh0"><a href="' + back + '" title="Về danh sách bài">← Danh sách</a></div>';
+    var np = h('aside'); np.id = 'nextPane';
+    np.innerHTML = '<div class="lbl">Slide tiếp theo</div><div class="nxt"><div class="thi st" id="nextBox"></div></div>';
+    app.appendChild(np); nextBox = $('#nextBox', np);
     slides.forEach(function (s, i) {
       var t = h('div', 'th'), f = h('div', 'thf'), inner = h('div', 'thi st');
       inner.appendChild(cloneSlide(s)); f.appendChild(inner); t.appendChild(f);
@@ -360,41 +358,48 @@
       t.addEventListener('click', function () { if (!AUDIENCE) show(i, 0); });
       side.appendChild(t);
     });
-    $('#elPause', side).onclick = function () { elapsedRun = !elapsedRun; if (elapsedRun) t0 = Date.now(); else elapsedBase += Date.now() - t0; this.textContent = elapsedRun ? '⏸' : '▶'; };
-    $('#elReset', side).onclick = function () { elapsedBase = 0; t0 = Date.now(); };
-    $('#pvOff', side).onclick = function () { setPresenter(false); };
+  }
+  function fitNext() {
+    var box = nextBox && nextBox.parentNode; if (!box || !box.clientWidth) return;
+    nextBox.style.transform = 'scale(' + (box.clientWidth / W) + ')';
   }
   function updateNext() {
     if (!nextBox) return; nextBox.innerHTML = '';
     var n = slides[cur + 1];
-    if (n) nextBox.appendChild(cloneSlide(n)); else nextBox.innerHTML = '<div class="endmsg">Hết bài 🌸</div>';
+    if (n) { var c = cloneSlide(n); nextBox.appendChild(c); } else nextBox.innerHTML = '<div class="endmsg">Hết bài 🌸</div>';
+    fitNext();
   }
+  /* Chế độ GV (giống PowerPoint Presenter View): slide đang chiếu to + khung nhỏ slide tiếp theo */
   function setPresenter(on) {
     app.classList.toggle('presenter', on);
-    if (on) { app.classList.remove('noside'); t0 = Date.now(); elapsedBase = elapsedBase || 0; updateNext(); }
-    var b = $('#bPres'); if (b) b.classList.toggle('on', on);
-    clearInterval(pvTimer);
-    if (on) pvTimer = setInterval(function () {
-      var d = new Date(); clockEl.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
-      var ms = elapsedBase + (elapsedRun ? Date.now() - t0 : 0), s = Math.floor(ms / 1000);
-      elapsedEl.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
-    }, 500);
-    setTimeout(fit, 30);
+    if (on) { updateNext(); }
+    setTimeout(function () { fit(); fitNext(); }, 60);
   }
-  async function openAudience() {
-    var feat = 'popup=yes,width=1280,height=720';
+  /* Bấm toàn màn hình: nếu có màn hình thứ 2 (TV qua HDMI) → TV chiếu slide thuần, máy GV hiện chế độ GV */
+  async function enterFull() {
+    var el = document.documentElement;
+    var w = null;
+    try { w = window.open(location.href.split('#')[0].split('?')[0] + '?view=audience#' + (cur + 1), 'cobi-audience', 'popup=yes,width=1280,height=720'); } catch (e) { }
+    var second = null, hasExt = false;
     try {
       if (window.getScreenDetails) {
         var d = await window.getScreenDetails();
-        var o = d.screens.find(function (s) { return s !== d.currentScreen; });
-        if (o) feat = 'popup=yes,left=' + o.availLeft + ',top=' + o.availTop + ',width=' + o.availWidth + ',height=' + o.availHeight;
-      }
-    } catch (e) { }
-    var url = location.href.split('#')[0].split('?')[0] + '?view=audience#' + (cur + 1);
-    audWin = window.open(url, 'cobi-audience', feat);
-    if (!audWin) { alert('Trình duyệt đang chặn cửa sổ phụ. Hãy cho phép cửa sổ bật lên (pop-up) cho trang này rồi bấm lại.'); return; }
-    setPresenter(true);
-    toast('Đã mở cửa sổ trình chiếu. Kéo nó sang màn hình TV, bấm vào đó để chiếu toàn màn hình. Máy này bấm F để toàn màn hình.');
+        hasExt = d.screens.length > 1;
+        second = d.screens.find(function (s) { return s !== d.currentScreen; });
+      } else hasExt = !!(screen && screen.isExtended);
+    } catch (e) { hasExt = !!(screen && screen.isExtended); }
+    if (hasExt && w) {
+      audWin = w;
+      try { if (second) { w.moveTo(second.availLeft, second.availTop); w.resizeTo(second.availWidth, second.availHeight); } } catch (e) { }
+      setPresenter(true);
+      if (!second) toast('Kéo cửa sổ vừa mở sang màn hình TV rồi bấm vào đó 1 lần để chiếu toàn màn hình.');
+    } else if (w) { try { w.close(); } catch (e) { } }
+    try { await el.requestFullscreen(); } catch (e) { }
+    setTimeout(fit, 100);
+  }
+  function exitFull() {
+    if (audWin && !audWin.closed) { try { audWin.close(); } catch (e) { } } audWin = null;
+    setPresenter(false);
   }
   function toast(t) {
     var d = h('div', 'toast', esc(t)); wrap.appendChild(d); setTimeout(function () { d.classList.add('out'); }, 6000); setTimeout(function () { d.remove(); }, 6800);
@@ -417,7 +422,7 @@
       '<button class="tb" id="bPy" title="Bật/tắt pinyin (P)">拼音 Pinyin<span class="k">P</span></button>' +
       '<button class="tb" id="bDraw" title="Vẽ lên slide (D)">✎ Vẽ<span class="k">D</span></button>' +
       '<button class="tb" id="bBoard" title="Bảng trắng (B)">▭ Bảng<span class="k">B</span></button>' +
-      '<button class="tb" id="bPres" title="Mở cửa sổ cho TV/máy chiếu; máy này thấy slide tiếp theo">🖥 Chiếu TV</button>' +
+      '<button class="tb" id="bPres" title="Hiện khung slide tiếp theo (N)">▣ Tiếp</button>' +
       '<button class="tb" id="bTimer" title="Đếm giờ">⏱</button>' +
       '<button class="tb" id="bPetal" title="Cánh hoa rơi (E)">✿</button>' +
       '<button class="tb" id="bFull" title="Toàn màn hình (F)">⛶</button>' +
@@ -439,7 +444,7 @@
 
     var help = h('div', 'pop'); help.id = 'popHelp';
     help.style.cssText = 'left:50%;transform:translateX(-50%);width:460px;line-height:1.8';
-    help.innerHTML = '<b style="color:var(--gold)">Phím tắt</b><br>→ / Space / Enter: hiện đáp án kế tiếp, hết thì sang slide<br>Bấm vào 1 câu có đáp án: câu đó hiện/ẩn đáp án<br>←: lùi · Home/End: đầu/cuối<br>P: pinyin · D: vẽ · B: bảng trắng · S: danh sách slide<br>E: cánh hoa · F: toàn màn hình · Esc: thoát chế độ vẽ<br>Nhấp vào câu ví dụ: hiện/ẩn pinyin riêng câu đó<br>Nhấp đúp ảnh minh họa: đổi ảnh tạm thời<br>🖥 Chiếu TV: mở cửa sổ chỉ có slide cho màn hình TV';
+    help.innerHTML = '<b style="color:var(--gold)">Phím tắt</b><br>→ / Space / Enter: hiện đáp án kế tiếp, hết thì sang slide<br>Bấm vào 1 câu có đáp án: câu đó hiện/ẩn đáp án<br>←: lùi · Home/End: đầu/cuối<br>P: pinyin · D: vẽ · B: bảng trắng · S: danh sách slide<br>E: cánh hoa · F: toàn màn hình · Esc: thoát chế độ vẽ<br>Nhấp vào câu ví dụ: hiện/ẩn pinyin riêng câu đó<br>Nhấp đúp ảnh minh họa: đổi ảnh tạm thời<br>F (toàn màn hình): nếu cắm HDMI/TV, TV chỉ thấy slide, máy bạn thấy thêm slide tiếp theo';
     wrap.appendChild(help);
 
     $('#bSide').onclick = toggleSide;
@@ -447,7 +452,7 @@
     $('#bPy').onclick = function () { togglePy(); };
     $('#bDraw').onclick = function () { toggleDraw(); };
     $('#bBoard').onclick = toggleBoard;
-    $('#bPres').onclick = function () { if (audWin && !audWin.closed) { audWin.focus(); setPresenter(true); } else openAudience(); };
+    $('#bPres').onclick = function () { setPresenter(!app.classList.contains('presenter')); $('#bPres').classList.toggle('on', app.classList.contains('presenter')); };
     $('#bPetal').onclick = function () { togglePetal(); };
     $('#bFull').onclick = toggleFull;
     $('#bTimer').onclick = function () { popToggle('popTimer'); };
@@ -484,7 +489,7 @@
     try { var ac = new (window.AudioContext || window.webkitAudioContext)(); [0, .3, .6].forEach(function (t) { var o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; g.gain.value = .15; o.connect(g); g.connect(ac.destination); o.start(ac.currentTime + t); o.stop(ac.currentTime + t + .18); }); } catch (e) { }
   }
   function popToggle(id) { $$('.pop').forEach(function (p) { p.classList.toggle('show', p.id === id && !p.classList.contains('show')); }); }
-  function toggleSide() { app.classList.toggle('noside'); setTimeout(fit, 30); }
+  function toggleSide() { app.classList.toggle('noside'); setTimeout(fitNext, 40); setTimeout(fit, 30); }
   function setPy(on) {
     document.body.classList.toggle('py-on', !!on); document.body.classList.toggle('py-off', !on);
     zhList.forEach(function (z) { z.classList.remove('flip'); });
@@ -493,7 +498,7 @@
   function togglePy() { setPy(!document.body.classList.contains('py-on')); send({ t: 'py', on: document.body.classList.contains('py-on') }); }
   function setPetal(off) { var p = $('#stage .petals'); if (p) p.classList.toggle('off', !!off); var b = $('#bPetal'); if (b) b.classList.toggle('on', p && !off); }
   function togglePetal() { var p = $('#stage .petals'); if (!p) return; setPetal(!p.classList.contains('off')); send({ t: 'petal', off: p.classList.contains('off') }); }
-  function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); }
+  function toggleFull() { if (AUDIENCE) { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () { }); } else if (document.fullscreenElement) document.exitFullscreen(); else enterFull(); }
 
   /* ---------- vẽ trực tiếp lên slide ---------- */
   var inkT = 0;
@@ -706,6 +711,7 @@
       else if (k === 'd' || k === 'D') toggleDraw();
       else if (k === 'b' || k === 'B') toggleBoard();
       else if (k === 's' || k === 'S') toggleSide();
+      else if (k === 'n' || k === 'N') $('#bPres').click();
       else if (k === 'e' || k === 'E') togglePetal();
       else if (k === 'Escape') { if (drawing) toggleDraw(false); popToggle(); }
     });
