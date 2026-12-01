@@ -9,8 +9,9 @@ window.COBI_COURSES = {
     han: '汉',
     sub: 'Hán ngữ toàn diện – Khóa sơ cấp 1',
     lessons: [
-      { book: 'Quyển 2', no: 8, han: '你会做菜吗？', title: 'Bạn biết nấu ăn không?',
-       url: 'lessons/msutong/q2-bai7.html' },
+      { book: 'Quyển 2', no: 7, han: '你是跟谁一起去的？', title: 'Bạn đi cùng ai?',
+       url: 'lessons/msutong/q2-bai7.html' }
+       { book: 'Quyển 2', no: 8, han: '你会做菜吗？', title: 'Bạn biết nấu ăn không?',
         url: 'lessons/msutong/q2-bai8.html' }
       // { book: 'Quyển 2', no: 9, han: '…', title: '…', url: 'lessons/msutong/q2-bai9.html' },
     ]
