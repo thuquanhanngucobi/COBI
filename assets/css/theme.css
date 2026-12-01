@@ -1,0 +1,40 @@
+/* ============================================================
+   THƯ QUÁN HÁN NGỮ COBI – GIAO DIỆN CHUNG (màu, font, cánh hoa)
+   Muốn đổi màu chủ đạo: sửa các biến trong :root ngay bên dưới.
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Ma+Shan+Zheng&family=Noto+Sans:wght@500;600;700&family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+:root{
+  --cream:#fbf3da;      /* vàng nhạt */
+  --cream-2:#f4e5b8;
+  --gold:#d6ad55;       /* vàng đồng */
+  --gold-d:#a8782a;
+  --silver:#c9ced6;     /* bạc */
+  --silver-d:#8b94a1;
+  --brown:#6b4630;      /* nâu */
+  --brown-d:#47301f;
+  --navy:#173056;       /* xanh biển đậm */
+  --navy-d:#0e2142;
+  --ink:#1b2236;
+  --paper:rgba(255,251,238,.88);
+  --rose:#e8a3b1;
+  --font-han:'Noto Serif SC','Songti SC','STSong','Noto Serif CJK SC','SimSun',serif;
+  --font-brush:'Dancing Script','Segoe Script','Brush Script MT','Ma Shan Zheng','STKaiti','KaiTi',cursive;
+  --font-py:'Noto Sans','Segoe UI','Helvetica Neue',Arial,sans-serif;
+  --font-vi:'Noto Serif','Noto Serif SC',Georgia,'Times New Roman',serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--font-vi);color:var(--brown-d);background:var(--cream)}
+
+/* ---------- Cánh hoa rơi ---------- */
+.petals{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.petals.off{display:none}
+.petal{position:absolute;top:0;left:var(--l);animation:petalFall var(--d) linear var(--dl) infinite;will-change:transform}
+.petal i{display:block;width:var(--s);height:calc(var(--s)*.72);border-radius:85% 0 85% 0;
+  background:radial-gradient(ellipse at 30% 30%,#fff 0%,var(--pc) 70%);opacity:.75;
+  box-shadow:inset -2px -2px 4px rgba(214,120,140,.25);
+  animation:petalSway var(--sw) ease-in-out var(--dl) infinite alternate}
+@keyframes petalFall{0%{transform:translate3d(0,-10vh,0) rotate(0)}100%{transform:translate3d(var(--dr),112vh,0) rotate(var(--sp))}}
+@keyframes petalSway{0%{transform:translateX(-26px) rotate(-25deg) scaleX(1)}50%{transform:translateX(8px) rotate(15deg) scaleX(.7)}100%{transform:translateX(30px) rotate(40deg) scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.petal{animation-duration:90s}}

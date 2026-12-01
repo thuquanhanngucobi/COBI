@@ -1,0 +1,38 @@
+/* Trang chủ + trang chương trình */
+@import url('theme.css');
+body.site{min-height:100%;background:
+  radial-gradient(1200px 500px at 85% -10%,rgba(214,173,85,.22),transparent 60%),
+  radial-gradient(900px 500px at -10% 110%,rgba(23,48,86,.10),transparent 60%),
+  linear-gradient(rgba(251,243,218,.35),rgba(251,243,218,.55)),url('../img/bg-home.jpg') center/cover fixed, var(--cream);overflow-x:hidden}
+.site .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:28px 24px 60px}
+.topbar{display:flex;align-items:center;gap:14px}
+.topbar .logo{height:84px;filter:drop-shadow(0 2px 6px rgba(168,120,42,.35))}
+.topbar .name{font-family:var(--font-brush);font-size:34px;color:var(--navy);line-height:1}
+.topbar .name small{display:block;font-family:var(--font-vi);font-size:13px;letter-spacing:.22em;color:var(--silver-d);margin-top:6px;text-transform:uppercase}
+.topbar .back{margin-left:auto;text-decoration:none;color:var(--navy);border:1px solid var(--silver);padding:8px 16px;border-radius:999px;background:var(--paper);font-size:15px}
+.hero{text-align:center;margin:34px 0 26px}
+.hero h1{font-family:var(--font-brush);font-weight:400;font-size:clamp(44px,7vw,84px);margin:0;color:var(--navy);letter-spacing:.04em}
+.hero p{font-size:18px;color:var(--brown);margin:8px 0 0}
+.hero .orn{color:var(--gold-d);letter-spacing:.6em;font-size:14px;margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;margin-top:26px}
+.card{position:relative;display:block;text-decoration:none;color:inherit;padding:26px 24px 24px;border-radius:18px;
+  background:linear-gradient(160deg,rgba(255,252,240,.95),rgba(246,232,190,.9));
+  border:1px solid var(--silver);box-shadow:0 0 0 5px rgba(255,255,255,.5),0 0 0 6px rgba(168,120,42,.35),0 14px 30px rgba(71,48,31,.14);
+  transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 0 0 5px rgba(255,255,255,.5),0 0 0 6px var(--gold),0 22px 38px rgba(71,48,31,.2)}
+.card .han{font-family:var(--font-han);font-weight:900;font-size:64px;line-height:1;color:var(--navy)}
+.card h3{font-size:24px;margin:14px 0 4px;color:var(--brown-d)}
+.card p{margin:0;color:var(--brown);font-size:15px;line-height:1.5}
+.card .badge{position:absolute;right:16px;top:16px;font-size:12px;padding:4px 10px;border-radius:999px;background:var(--navy);color:var(--cream)}
+.card.soon{opacity:.72}
+.card.soon .badge{background:var(--silver-d)}
+.sec-title{font-family:var(--font-brush);font-size:34px;color:var(--navy);margin:38px 0 4px}
+.sec-title small{font-family:var(--font-vi);font-size:15px;color:var(--silver-d);margin-left:10px}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:14px}
+.lesson{display:flex;gap:16px;align-items:center;text-decoration:none;color:inherit;padding:18px 20px;border-radius:14px;background:var(--paper);border:1px solid var(--silver);transition:.2s}
+.lesson:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 10px 22px rgba(71,48,31,.15)}
+.lesson .no{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--gold);font-weight:700;font-size:20px;font-family:var(--font-han)}
+.lesson b{display:block;font-family:var(--font-han);font-size:22px;color:var(--navy)}
+.lesson span{font-size:14px;color:var(--brown)}
+.empty{margin-top:20px;padding:34px;text-align:center;border:2px dashed var(--silver);border-radius:16px;background:var(--paper);color:var(--brown)}
+.foot{margin-top:60px;text-align:center;color:var(--silver-d);font-size:13px}
