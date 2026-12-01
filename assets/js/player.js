@@ -230,7 +230,7 @@
     bindKeys();
     window.addEventListener('resize', fit);
     if (window.ResizeObserver) new ResizeObserver(fit).observe(wrap);
-    document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && !AUDIENCE) exitFull(); setTimeout(fit, 80); });
+    document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && !AUDIENCE && Date.now() - fsGuard > 2500) exitFull(); setTimeout(fit, 80); });
     window.addEventListener('beforeunload', function () { if (audWin && !audWin.closed) { try { audWin.close(); } catch (e) { } } });
 
     var start = parseInt((location.hash || '').slice(1), 10);
@@ -376,10 +376,16 @@
     setTimeout(function () { fit(); fitNext(); }, 60);
   }
   /* Bấm toàn màn hình: nếu có màn hình thứ 2 (TV qua HDMI) → TV chiếu slide thuần, máy GV hiện chế độ GV */
+  var fsGuard = 0;
+  function goFull() { fsGuard = Date.now(); var r = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); return r && r.catch ? r.catch(function () { }) : Promise.resolve(); }
   async function enterFull() {
-    var el = document.documentElement;
-    var w = null;
-    try { w = window.open(location.href.split('#')[0].split('?')[0] + '?view=audience#' + (cur + 1), 'cobi-audience', 'popup=yes,width=1280,height=720'); } catch (e) { }
+    /* 1) mở cửa sổ TV và vào toàn màn hình NGAY trong lúc bấm (trình duyệt chỉ cho phép lúc này) */
+    var w = (audWin && !audWin.closed) ? audWin : null, fresh = false;
+    if (!w) {
+      try { w = window.open(location.href.split('#')[0].split('?')[0] + '?view=audience#' + (cur + 1), 'cobi-audience', 'popup=yes,width=1280,height=720'); fresh = !!w; } catch (e) { }
+    }
+    goFull();
+    /* 2) nếu có màn hình thứ 2 → đưa cửa sổ TV sang đó, máy GV chuyển sang chế độ GV */
     var second = null, hasExt = false;
     try {
       if (window.getScreenDetails) {
@@ -390,12 +396,13 @@
     } catch (e) { hasExt = !!(screen && screen.isExtended); }
     if (hasExt && w) {
       audWin = w;
-      try { if (second) { w.moveTo(second.availLeft, second.availTop); w.resizeTo(second.availWidth, second.availHeight); } } catch (e) { }
+      try { if (fresh && second) { w.moveTo(second.availLeft, second.availTop); w.resizeTo(second.availWidth, second.availHeight); } } catch (e) { }
       setPresenter(true);
       if (!second) toast('Kéo cửa sổ vừa mở sang màn hình TV rồi bấm vào đó 1 lần để chiếu toàn màn hình.');
-    } else if (w) { try { w.close(); } catch (e) { } }
-    try { await el.requestFullscreen(); } catch (e) { }
-    setTimeout(fit, 100);
+    } else if (w && fresh) { try { w.close(); } catch (e) { } }
+    else if (!w && hasExt) toast('Trình duyệt chặn cửa sổ phụ: hãy cho phép pop-up cho trang này rồi bấm toàn màn hình lại.');
+    /* 3) nếu lúc mở cửa sổ phụ làm máy GV bị thoát toàn màn hình → bấm F thêm 1 lần là vào lại */
+    setTimeout(function () { if (!document.fullscreenElement) toast('Bấm F (hoặc nút ⛶) thêm 1 lần nữa để vào toàn màn hình.'); fit(); }, 900);
   }
   function exitFull() {
     if (audWin && !audWin.closed) { try { audWin.close(); } catch (e) { } } audWin = null;
@@ -498,7 +505,7 @@
   function togglePy() { setPy(!document.body.classList.contains('py-on')); send({ t: 'py', on: document.body.classList.contains('py-on') }); }
   function setPetal(off) { var p = $('#stage .petals'); if (p) p.classList.toggle('off', !!off); var b = $('#bPetal'); if (b) b.classList.toggle('on', p && !off); }
   function togglePetal() { var p = $('#stage .petals'); if (!p) return; setPetal(!p.classList.contains('off')); send({ t: 'petal', off: p.classList.contains('off') }); }
-  function toggleFull() { if (AUDIENCE) { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () { }); } else if (document.fullscreenElement) document.exitFullscreen(); else enterFull(); }
+  function toggleFull() { if (AUDIENCE) { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () { }); } else if (document.fullscreenElement) document.exitFullscreen(); else if (audWin && !audWin.closed) goFull(); else enterFull(); }
 
   /* ---------- vẽ trực tiếp lên slide ---------- */
   var inkT = 0;
