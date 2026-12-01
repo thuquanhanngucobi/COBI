@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chương trình – Thư Quán Hán Ngữ CoBi</title>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="site">
+<div class="wrap">
+  <div class="topbar">
+    <img class="logo" id="logo" alt="Logo">
+    <div class="name"><span id="siteName"></span><small>Thư quán · Hán ngữ</small></div>
+    <a class="back" href="index.html">← Trang chủ</a>
+  </div>
+  <div class="hero" style="margin-bottom:6px">
+    <h1 id="cName"></h1>
+    <p id="cSub"></p>
+    <div class="orn">✿ ✿ ✿</div>
+  </div>
+  <div id="list"></div>
+  <div class="foot">© Thư Quán Hán Ngữ CoBi</div>
+</div>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/courses.js"></script>
+<script src="assets/js/petals.js"></script>
+<script>
+(function(){
+  var C=window.COBI_CONFIG, all=window.COBI_COURSES;
+  var key=new URLSearchParams(location.search).get('c')||'msutong', c=all[key];
+  document.getElementById('logo').src='assets/'+C.logo;
+  document.getElementById('siteName').textContent=C.siteName;
+  if(!c){document.getElementById('list').innerHTML='<div class="empty">Không tìm thấy chương trình này.</div>';return;}
+  document.title=c.name+' – '+C.siteName;
+  document.getElementById('cName').textContent=c.name;
+  document.getElementById('cSub').textContent=c.sub;
+  var out='';
+  if(!c.lessons.length){
+    out='<div class="empty"><div style="font-family:var(--font-brush);font-size:30px;color:var(--navy)">Đang cập nhật</div>Các bài giảng của chương trình này sẽ sớm có mặt.</div>';
+  }else{
+    var groups={},order=[];
+    c.lessons.forEach(function(l){var b=l.book||'Bài học'; if(!groups[b]){groups[b]=[];order.push(b);} groups[b].push(l);});
+    order.forEach(function(b){
+      out+='<div class="sec-title">'+b+'<small>'+groups[b].length+' bài</small></div><div class="lessons">';
+      groups[b].forEach(function(l){
+        out+='<a class="lesson" href="'+l.url+'"><span class="no">'+l.no+'</span><div><b>'+l.han+'</b><span>Bài '+l.no+' · '+l.title+'</span></div></a>';
+      });
+      out+='</div>';
+    });
+  }
+  document.getElementById('list').innerHTML=out;
+  if(C.petals) cobiPetals(document.body,18);
+})();
+</script>
+</body>
+</html>

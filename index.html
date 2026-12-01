@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thư Quán Hán Ngữ CoBi</title>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="site">
+<div class="wrap" id="wrap">
+  <div class="topbar">
+    <img class="logo" id="logo" alt="Logo">
+    <div class="name"><span id="siteName">Thư Quán Hán Ngữ CoBi</span><small>Thư quán · Hán ngữ</small></div>
+  </div>
+  <div class="hero">
+    <h1>书 · 香 · 汉 · 语</h1>
+    <p>Chọn chương trình để vào bài giảng</p>
+    <div class="orn">✿ ✿ ✿</div>
+  </div>
+  <div class="cards" id="cards"></div>
+  <div class="foot">© Thư Quán Hán Ngữ CoBi</div>
+</div>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/courses.js"></script>
+<script src="assets/js/petals.js"></script>
+<script>
+(function(){
+  var C=window.COBI_CONFIG, courses=window.COBI_COURSES;
+  document.getElementById('logo').src='assets/'+C.logo;
+  document.getElementById('siteName').textContent=C.siteName;
+  document.title=C.siteName;
+  var html='';
+  Object.keys(courses).forEach(function(k){
+    var c=courses[k], n=c.lessons.length;
+    html+='<a class="card'+(n?'':' soon')+'" href="course.html?c='+k+'"><span class="badge">'+(n?n+' bài':'Sắp có')+'</span>'+
+      '<div class="han">'+c.han+'</div><h3>'+c.name+'</h3><p>'+c.sub+'</p></a>';
+  });
+  document.getElementById('cards').innerHTML=html;
+  if(C.petals) cobiPetals(document.body,18);
+})();
+</script>
+</body>
+</html>
