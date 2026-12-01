@@ -1,0 +1,11 @@
+THƯ MỤC ẢNH MINH HỌA CỦA BÀI 8 – QUYỂN 2 – MSUTONG
+
+Muốn thay hình minh họa của 1 từ:
+ 1) Bỏ file ảnh (jpg/png/webp, nên vuông hoặc ngang, ~600x600px) vào thư mục này, ví dụ:  shuiguo.jpg
+ 2) Mở file  lessons/msutong/q2-bai8.html , tìm từ đó, ở dòng
+        <div class="illus" data-emoji="🍎🍌🍇" data-img=""></div>
+    sửa thành
+        <div class="illus" data-emoji="🍎🍌🍇" data-img="shuiguo.jpg"></div>
+ 3) Lưu, đẩy lên GitHub. Xong. (Nếu ảnh lỗi/thiếu, slide tự quay về biểu tượng emoji.)
+
+Đổi ảnh tạm thời ngay trong lúc dạy: nhấp đúp vào khung ảnh minh họa → chọn ảnh từ máy (mất khi tải lại trang).
