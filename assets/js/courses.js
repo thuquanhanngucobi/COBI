@@ -1,0 +1,35 @@
+/* ============================================================
+   DANH SÁCH CHƯƠNG TRÌNH & BÀI HỌC
+   Thêm bài mới = thêm 1 dòng vào mảng "lessons" của chương trình tương ứng.
+   Đường dẫn "url" tính từ thư mục gốc của website.
+   ============================================================ */
+window.COBI_COURSES = {
+  msutong: {
+    name: 'Msutong',
+    han: '汉',
+    sub: 'Hán ngữ toàn diện – Khóa sơ cấp 1',
+    lessons: [
+      { book: 'Quyển 2', no: 8, han: '你会做菜吗？', title: 'Bạn biết nấu ăn không?',
+        url: 'lessons/msutong/q2-bai8.html' }
+      // { book: 'Quyển 2', no: 9, han: '…', title: '…', url: 'lessons/msutong/q2-bai9.html' },
+    ]
+  },
+  hsk3: {
+    name: 'HSK 3 chuẩn 3.0',
+    han: '三',
+    sub: 'Luyện thi & giáo trình HSK 3 theo chuẩn mới 3.0',
+    lessons: []
+  },
+  hsk4: {
+    name: 'HSK 4 chuẩn 3.0',
+    han: '四',
+    sub: 'Luyện thi & giáo trình HSK 4 theo chuẩn mới 3.0',
+    lessons: []
+  },
+  giaotiep: {
+    name: 'Giao tiếp',
+    han: '说',
+    sub: 'Tiếng Trung giao tiếp theo chủ đề',
+    lessons: []
+  }
+};
