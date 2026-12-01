@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tên bài mới</title>
+<link rel="stylesheet" href="../../assets/css/player.css">
+</head>
+<!--
+  ============================================================
+  BÀI 8 · QUYỂN 2 · MSUTONG  –  "Bạn biết nấu ăn không?"
+  File này CHỈ chứa nội dung các slide. Phần "vỏ bọc" (thanh slide, bảng trắng, vẽ,
+  bật/tắt pinyin, logo, cánh hoa…) nằm ở assets/js/player.js + assets/css/player.css
+  nên mọi bài đều giống nhau.
+
+  CÁCH SỬA NHANH
+  • Chữ Hán + pinyin:  <zh p="nǐ hǎo">你好</zh>   (pinyin cách nhau từng chữ, ĐÚNG số chữ Hán)
+      - thêm "keep" nếu muốn pinyin luôn hiện:  <zh keep p="huí">回</zh>
+      - dấu [ ] để tô đỏ:  <zh p="wǒ huì shuō">我[会]说</zh>
+  • Ví dụ của từ mới: tìm dòng  <div class="ex"> … </div>  và sửa trực tiếp.
+  • Đổi ảnh minh họa: xem  data-emoji / data-img  trong từng khối  <div class="illus" …>
+  • Hiện dần khi bấm Next: thêm  data-step="1" (2, 3…) vào thẻ muốn hiện dần.
+  ============================================================
+-->
+<body data-lesson="chuongtrinh-q?-b?"
+      data-lesson-title="Tên chương trình · Quyển · Bài"
+      data-back="../../course.html?c=msutong">
+<div id="deck">
+
+<!-- ===== MỖI KHỐI DƯỚI ĐÂY LÀ MỘT LOẠI SLIDE MẪU – giữ, sửa nội dung, xóa/nhân bản tùy bài ===== -->
+
+<!-- MẪU: Bìa -->
+<section class="slide cover" data-title="Bìa">
+  <div class="moon"></div>
+  <div class="mid">
+    <h3>Thư Quán Hán Ngữ CoBi</h3>
+    <h1>HÁN NGỮ TOÀN DIỆN</h1>
+    <div class="zhline">汉语教程 · 初级 1</div>
+    <div class="sub2">KHÓA SƠ CẤP 1 · QUYỂN 2</div>
+    <div class="orn">✿ ✿ ✿</div>
+  </div>
+</section>
+
+<!-- MẪU: Ôn bài cũ -->
+<section class="slide" data-title="Ôn bài cũ" data-tag="Warm-up" data-heading="Ôn bài cũ">
+  <div class="body">
+    <div class="qs big">
+      <div class="q"><zh p="nǐ zuì jìn qù nǎr lǚ xíng le">你最近去哪儿旅行了？</zh></div>
+      <div class="q"><zh p="nǐ shì zěn me qù de">你是怎么去的？</zh></div>
+      <div class="q"><zh p="nǐ jué de zěn me yàng">你觉得……怎么样？</zh></div>
+    </div>
+  </div>
+</section>
+
+<!-- MẪU: Tựa bài 第八课 -->
+<section class="slide cover" data-title="Tựa bài 第八课">
+  <div class="moon"></div>
+  <div class="mid">
+    <div class="lesno">第八课 · Bài 8</div>
+    <div class="big">
+      <!-- Ảnh minh họa chủ đề bài: đổi emoji ở data-emoji, hoặc dùng ảnh: data-img="cover.jpg" -->
+      <div class="illus" data-emoji="🍳🥗🍷🎤" data-img=""></div>
+      <div class="lines">
+        <div class="l1">你会做菜吗？</div>
+        <div class="l2" data-step="1">Nǐ huì zuò cài ma?</div>
+        <div class="l3" data-step="2">Bạn biết nấu ăn không?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MẪU: Mục tiêu bài học -->
+<section class="slide" data-title="Mục tiêu bài học" data-tag="Bài 8" data-heading="Hôm nay chúng ta học">
+  <div class="body">
+    <div class="goals">
+      <div class="goal"><span class="n">01</span><div><zh p="tán lùn jì néng">谈论技能</zh><span class="vi">Nói về kỹ năng</span></div></div>
+      <div class="goal"><span class="n">02</span><div><zh p="jiè shào wài yǔ">介绍外语</zh><span class="vi">Giới thiệu về ngoại ngữ</span></div></div>
+      <div class="goal"><span class="n">03</span><div><zh p="huì">会</zh><span class="vi">Động từ năng nguyện “会”</span></div></div>
+      <div class="goal"><span class="n">04</span><div><zh p="chú le yǐ wài hái">除了……以外，还……</zh><span class="vi">Ngoài …… ra, còn ……</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MẪU: Khởi động -->
+<section class="slide" data-title="Khởi động" data-tag="Khởi động · 5–10 phút" data-heading="Luyện nói">
+  <div class="body">
+    <div class="qs">
+      <div class="q"><zh p="chú le hàn yǔ yǐ wài nǐ hái huì shuō shén me wài yǔ">除了汉语以外，你还会说什么外语？</zh></div>
+      <div class="q"><zh p="nǐ huì zuò cài ma nǐ huì zuò shén me cài">你会做菜吗？你会做什么菜？</zh></div>
+      <div class="q"><zh p="nǐ huì chàng gē ma nǐ huì chàng shén me gē">你会唱歌吗？你会唱什么歌？</zh></div>
+    </div>
+  </div>
+</section>
+
+<!-- MẪU: TỪ MỚI 生词 -->
+<section class="slide section" data-title="TỪ MỚI 生词">
+  <div class="mid"><div class="han">生词</div><div class="vt">Từ mới</div><div class="orn">✿ ✿ ✿</div></div>
+</section>
+
+<!-- MẪU: Bảng từ vựng 1/3 -->
+<section class="slide" data-title="Bảng từ vựng 1/3" data-tag="Từ mới" data-heading="Bảng tổng hợp (1/3)">
+  <div class="body"><div class="vgrid">
+    <button class="vc"><zh keep p="huí">回</zh><span class="vi">về, quay (về)</span></button>
+    <button class="vc"><zh keep p="chàng gē">唱歌</zh><span class="vi">hát</span></button>
+    <button class="vc"><zh keep p="huì">会</zh><span class="vi">biết, có thể</span></button>
+    <button class="vc"><zh keep p="zuò cài">做菜</zh><span class="vi">nấu ăn</span></button>
+    <button class="vc"><zh keep p="wài yǔ">外语</zh><span class="vi">ngoại ngữ</span></button>
+  </div></div>
+</section>
+
+<!-- MẪU: 回 -->
+<section class="slide vocab" data-title="回" data-tag="Từ mới · 1/15">
+  <div class="body" style="top:100px"><div class="vgrd">
+    <div class="main">
+      <div class="wordhead"><zh keep p="huí">回</zh><div class="pm"><span class="pos" data-pos="动"></span><span class="mean">về, quay (về)</span></div></div>
+      <div class="exlist">
+        <div class="ex"><zh p="huí jiā">回家</zh><span class="vi">về nhà</span></div>
+        <div class="ex"><zh p="huí gōng sī">回公司</zh><span class="vi">về công ty</span></div>
+        <div class="ex"><zh p="huí sù shè">回宿舍</zh><span class="vi">về ký túc xá</span></div>
+        <div class="ex"><zh p="huí lái">回来</zh><span class="vi">quay về, quay lại</span></div>
+      </div>
+    </div>
+    <div class="rcol">
+      <div class="illus" data-emoji="🏠" data-img=""></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- MẪU: 会 -->
+<section class="slide vocab" data-title="会" data-tag="Từ mới · 3/15">
+  <div class="body" style="top:100px"><div class="vgrd">
+    <div class="main">
+      <div class="wordhead"><zh keep p="huì">会</zh><div class="pm"><span class="pos" data-pos="能愿动词"></span><span class="mean">biết, có thể</span></div></div>
+      <div class="exlist cols">
+        <div class="ex"><zh p="huì zuò cài">会做菜</zh><span class="vi">biết nấu ăn</span></div>
+        <div class="ex"><zh p="bú huì zuò cài">不会做菜</zh><span class="vi">không biết nấu ăn</span></div>
+        <div class="ex"><zh p="huì zuò Zhōng guó cài">会做中国菜</zh><span class="vi">biết nấu món Trung Quốc</span></div>
+        <div class="ex"><zh p="bú huì dǎ lán qiú">不会打篮球</zh><span class="vi">không biết chơi bóng rổ</span></div>
+        <div class="ex"><zh p="huì shuō Hàn yǔ">会说汉语</zh><span class="vi">biết nói tiếng Hán</span></div>
+        <div class="ex"><zh p="bú huì shuō Yīng yǔ">不会说英语</zh><span class="vi">không biết nói tiếng Anh</span></div>
+      </div>
+    </div>
+    <div class="rcol">
+      <div class="illus" data-emoji="🙋" data-img=""></div>
+      <div class="strokes"><span class="stroke" data-char="会"></span></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- MẪU: Điền từ -->
+<section class="slide" data-title="Điền từ" data-tag="Từ mới" data-heading="Điền từ vào chỗ trống">
+  <div class="body">
+    <div class="cloze">
+      <div class="it"><span class="no">1</span><div>
+        <zh p="tā jīn nián shí liù suì bù kě yǐ hē">他今年十六岁，不可以喝</zh><span class="blank"><span class="ans" data-step="1"><zh p="jiǔ">酒</zh></span></span><zh>。</zh></div></div>
+      <div class="it"><span class="no">2</span><div>
+        <zh p="zhè ge cài shì wǒ zuò de qǐng nǐ">这个菜是我做的，请你</zh><span class="blank"><span class="ans" data-step="2"><zh p="cháng">尝</zh></span></span><zh p="yí xià">一下</zh><zh>。</zh></div></div>
+      <div class="it"><span class="no">3</span><div>
+        <div>A：<zh p="nǐ de Hàn yǔ zhēn hǎo">你的汉语真好</zh>！</div>
+        <div>B：<span class="blank"><span class="ans" data-step="3"><zh p="nǎ lǐ">哪里</zh></span></span>，<zh p="wǒ de Hàn yǔ hái bù hǎo">我的汉语还不好</zh>。</div></div></div>
+      <div class="it"><span class="no">4</span><div>
+        <zh p="wǒ bà ba měi tiān wǎn shang bā diǎn">我爸爸每天晚上八点</zh><span class="blank"><span class="ans" data-step="4"><zh p="huí">回</zh></span></span><zh p="jiā">家</zh><zh>。</zh></div></div>
+      <div class="it"><span class="no">5</span><div>
+        <zh p="wǒ xǐ huan chī shuǐ guǒ">我喜欢吃水果</zh><span class="blank"><span class="ans" data-step="5"><zh p="shā lā">沙拉</zh></span></span><zh>。</zh></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MẪU: NGỮ PHÁP 语法 -->
+<section class="slide section" data-title="NGỮ PHÁP 语法">
+  <div class="mid"><div class="han">语法</div><div class="vt">Ngữ pháp</div><div class="orn">✿ ✿ ✿</div></div>
+</section>
+
+<!-- MẪU: Ví dụ: 会 -->
+<section class="slide" data-title="Ví dụ: 会" data-tag="Ngữ pháp" data-heading="Ví dụ">
+  <div class="body"><div class="exs" style="margin:auto 0">
+    <div class="e"><zh p="wǒ huì chàng Zhōng wén gē">我[会]唱中文歌。</zh></div>
+    <div class="e"><zh p="Ōu wén huì shuō Yīng yǔ hái huì shuō Fǎ yǔ">欧文[会]说英语，还[会]说法语。</zh></div>
+    <div class="e"><zh p="Měi jīng huì shuō Hán yǔ hái huì shuō yì diǎnr Yīng yǔ hé Hàn yǔ">美京[会]说韩语，还[会]说[一点儿]英语和汉语。</zh></div>
+  </div></div>
+</section>
+
+<!-- MẪU: 会 – cách dùng -->
+<section class="slide" data-title="会 – cách dùng" data-tag="Ngữ pháp" data-heading="Động từ năng nguyện “会”">
+  <div class="body" style="justify-content:center;gap:34px">
+    <div class="note">“<b>会</b>” biểu thị một <b>kỹ năng</b> nào đó mà ta biết được thông qua quá trình học tập. Nếu trình độ của kỹ năng đó tương đối thấp thì có thể thêm “<b>一点儿</b>” sau động từ hoặc giữa động từ và tân ngữ.</div>
+    <div class="formula"><em>会</em> + V + <em>一点儿</em> + (Object)</div>
+    <div class="exs"><div class="e" data-step="1"><zh p="wǒ huì shuō yì diǎnr Hàn yǔ">我会说一点儿汉语。</zh></div></div>
+  </div>
+</section>
+
+<!-- MẪU: Luyện tập: 会 -->
+<section class="slide" data-title="Luyện tập: 会" data-tag="Luyện tập" data-heading="Hội thoại theo hình">
+  <div class="body" style="gap:14px">
+    <div class="note" style="font-size:26px;padding:12px 24px"><zh p="liǎng rén yì zǔ gēn jù tú piàn nèi róng mó fǎng lì zi duì huà">两人一组，根据图片内容模仿例子对话。</zh><br><span class="vi">Hai người một nhóm, mô phỏng ví dụ, hội thoại theo hình.</span></div>
+    <div class="pics">
+      <figure><img src="../../assets/img/photos/cook.jpg" alt=""><figcaption><zh p="zuò cài">做菜</zh><div class="sub"><zh p="zhōng guó cài">中国菜</zh><zh p="Hán guó cài">韩国菜</zh></div></figcaption></figure>
+      <figure><img src="../../assets/img/photos/sing.jpg" alt=""><figcaption><zh p="chàng gē">唱歌</zh><div class="sub"><zh p="zhōng wén gē">中文歌</zh><zh p="Rì wén gē">日文歌</zh></div></figcaption></figure>
+      <figure><img src="../../assets/img/photos/dance.jpg" alt=""><figcaption><zh p="tiào wǔ">跳舞</zh><div class="sub"><zh p="jiē wǔ">街舞</zh><zh p="Rì běn wǔ">日本舞</zh></div></figcaption></figure>
+    </div>
+    <div class="note" data-step="1" style="font-size:26px;padding:8px 24px"><b>Mẫu:</b> <zh p="nǐ huì zuò cài ma">你会做菜吗？</zh> — <zh p="huì wǒ huì zuò zhōng guó cài">会，我会做中国菜。</zh></div>
+  </div>
+</section>
+
+<!-- MẪU: BK1 · Nghe đúng/sai -->
+<section class="slide" data-title="BK1 · Nghe đúng/sai" data-tag="Bài khóa 1 · 课文一" data-heading="Nghe và phán đoán đúng sai">
+  <div class="body">
+    <div class="slide-actions"><div class="audio" data-src="../../assets/audio/msutong-q2-b8/baikhoa1.mp3"></div></div>
+    <div class="qa">
+      <div class="it"><span class="no">(1)</span><zh p="Měi jīng huì zuò cài">美京会做菜。</zh><span class="mark"><span class="tf ok" data-step="1">√</span></span></div>
+      <div class="it"><span class="no">(2)</span><zh p="Měi jīng hé Tián zhōng yào qù fàn diàn chī wǎn fàn">美京和田中要去饭店吃晚饭。</zh><span class="mark"><span class="tf no" data-step="2">×</span></span></div>
+      <div class="it"><span class="no">(3)</span><zh p="Měi jīng bú huì hē jiǔ">美京不会喝酒。</zh><span class="mark"><span class="tf no" data-step="3">×</span></span></div>
+      <div class="it"><span class="no">(4)</span><zh p="Měi jīng huì zuò hóng jiǔ">美京会做红酒。</zh><span class="mark"><span class="tf ok" data-step="4">√</span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MẪU: BK1 · Nghe trả lời -->
+<section class="slide" data-title="BK1 · Nghe trả lời" data-tag="Bài khóa 1 · 课文一" data-heading="Nghe và trả lời câu hỏi">
+  <div class="body">
+    <div class="slide-actions"><div class="audio" data-src="../../assets/audio/msutong-q2-b8/baikhoa1.mp3"></div></div>
+    <div class="qa fitbox">
+      <div class="qg">
+      <div class="q"><span class="no">(1)</span><zh p="Měi jīng huì zuò nǎ guó cài">美京会做哪国菜？</zh></div>
+      <div class="a" data-step="1"><zh p="Měi jīng huì zuò Hán guó cài hé Zhōng guó cài">美京会做韩国菜和中国菜。</zh></div>
+      </div>
+      <div class="qg">
+      <div class="q"><span class="no">(2)</span><zh p="Tián zhōng huì zuò shén me cài">田中会做什么菜？</zh></div>
+      <div class="a" data-step="2"><zh p="Tián zhōng huì zuò shuǐ guǒ shā lā">田中会做水果沙拉。</zh></div>
+      </div>
+      <div class="qg">
+      <div class="q"><span class="no">(3)</span><zh p="tā men jīn tiān wǎn shang zài nǎr chī fàn">他们今天晚上在哪儿吃饭？</zh></div>
+      <div class="a" data-step="3"><zh p="tā men jīn tiān wǎn shang zài Měi jīng jiā chī fàn">他们今天晚上在美京家吃饭。</zh></div>
+      </div>
+      <div class="qg">
+      <div class="q"><span class="no">(4)</span><zh p="jīn tiān wǎn shang tā men chī shén me">今天晚上他们吃什么？</zh></div>
+      <div class="a" data-step="4"><zh p="jīn tiān wǎn shang tā men chī Hán guó cài hé shuǐ guǒ shā lā">今天晚上他们吃韩国菜和水果沙拉。</zh></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MẪU: Bài khóa 1 -->
+<section class="slide" data-title="Bài khóa 1" data-tag="Bài khóa 1 · 课文一" data-heading="">
+  <div class="body" style="top:96px">
+    <div class="slide-actions"><div class="audio" data-src="../../assets/audio/msutong-q2-b8/baikhoa1.mp3"></div></div>
+    <div class="dlg cols fitbox t36">
+      <div class="col">
+      <div class="ln"><span class="who"><zh p="Tián zhōng">田中</zh>：</span><zh p="Měi jīng jīn tiān nǐ qù nǎr chī wǎn fàn">美京，今天你去哪儿吃晚饭？</zh></div>
+      <div class="ln"><span class="who"><zh p="Měi jīng">美京</zh>：</span><zh p="wǒ xiǎng huí jiā chī wǎn fàn">我想回家吃晚饭。</zh></div>
+      <div class="ln"><span class="who"><zh p="Tián zhōng">田中</zh>：</span><zh p="nǐ huì zuò cài ma">你会做菜吗？</zh></div>
+      <div class="ln"><span class="who"><zh p="Měi jīng">美京</zh>：</span><zh p="huì wǒ huì zuò Hán guó cài hé Zhōng guó cài nǐ ne">会，我会做韩国菜和中国菜。你呢？</zh></div>
+      <div class="ln"><span class="who"><zh p="Tián zhōng">田中</zh>：</span><zh p="nǐ zhēn xíng wǒ bú huì zuò cài wǒ zhǐ huì chī">你真行！我不会做菜，我只会吃。</zh></div>
+      <div class="ln"><span class="who"><zh p="Měi jīng">美京</zh>：</span><zh p="nà nǐ wǎn shang lái wǒ jiā chī ba wǒ jīn tiān zuò Hán guó cài">那你晚上来我家吃吧，我今天做韩国菜。</zh></div>
+      </div>
+      <div class="col">
+      <div class="ln"><span class="who"><zh p="Tián zhōng">田中</zh>：</span><zh p="tài hǎo le duì le wǒ huì zuò shuǐ guǒ shā lā wǎn shang wǒ zuò yí ge ba">太好了！对了，我会做水果沙拉。晚上我做一个吧！</zh></div>
+      <div class="ln"><span class="who"><zh p="Měi jīng">美京</zh>：</span><zh p="Tián zhōng nǐ huì hē jiǔ ma">田中，你会喝酒吗？</zh></div>
+      <div class="ln"><span class="who"><zh p="Tián zhōng">田中</zh>：</span><zh p="huì hē yì diǎnr nǐ ne">会喝一点儿。你呢？</zh></div>
+      <div class="ln"><span class="who"><zh p="Měi jīng">美京</zh>：</span><zh p="wǒ hěn xǐ huan hē hóng jiǔ wǒ hái huì zuò hóng jiǔ shàng ge yuè wǒ zuò le liǎng píng hóng jiǔ">我很喜欢喝红酒，我还会做红酒。上个月我做了两瓶红酒。</zh></div>
+      <div class="ln"><span class="who"><zh p="Tián zhōng">田中</zh>：</span><zh p="shì ma nǐ zhēn xíng">是吗？你真行！</zh></div>
+      <div class="ln"><span class="who"><zh p="Měi jīng">美京</zh>：</span><zh p="nǎ lǐ nǎ lǐ jīn tiān wǎn shang cháng yí xià ba">哪里哪里！今天晚上尝一下吧！</zh></div>
+      <div class="ln"><span class="who"><zh p="Tián zhōng">田中</zh>：</span><zh p="hǎo de">好的！</zh></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MẪU: Chọn từ điền -->
+<section class="slide" data-title="Chọn từ điền" data-tag="Luyện tập" data-heading="选词填空 · Chọn từ điền vào chỗ trống">
+  <div class="body"><div class="qa fitbox">
+    <div class="it"><span class="no">(1)</span><zh p="wǒ">我</zh><span class="blank"><span class="ans" data-step="1"><zh p="xiǎng">想</zh></span></span><zh p="jiè yí xià nǐ de shǒu jī hǎo ma">借一下你的手机，好吗？</zh>
+      <div class="opts" style="margin-left:50px"><span class="opt"><b>A.</b><zh p="huì">会</zh></span><span class="opt"><b>B.</b><zh p="kě yǐ">可以</zh></span><span class="opt" data-hl="1"><b>C.</b><zh p="xiǎng">想</zh></span></div></div>
+    <div class="it"><span class="no">(2)</span><zh p="tā">他</zh><span class="blank"><span class="ans" data-step="2"><zh p="huì">会</zh></span></span><zh p="shuō hěn duō wài yǔ Yīng yǔ Fǎ yǔ Rì yǔ dōu fēi cháng hǎo">说很多外语，英语、法语、日语都非常好。</zh>
+      <div class="opts" style="margin-left:50px"><span class="opt" data-hl="2"><b>A.</b><zh p="huì">会</zh></span><span class="opt"><b>B.</b><zh p="xiǎng">想</zh></span><span class="opt"><b>C.</b><zh p="yào">要</zh></span></div></div>
+    <div class="it"><span class="no">(3)</span><zh p="duì bu qǐ nǐ">对不起，你</zh><span class="blank"><span class="ans" data-step="3"><zh p="kě yǐ">可以</zh></span></span><zh p="bāng wǒ yí xià ma">帮我一下吗？</zh>
+      <div class="opts" style="margin-left:50px"><span class="opt"><b>A.</b><zh p="huì">会</zh></span><span class="opt" data-hl="3"><b>B.</b><zh p="kě yǐ">可以</zh></span><span class="opt"><b>C.</b><zh p="xiǎng">想</zh></span><span class="opt"><b>D.</b><zh p="yào">要</zh></span></div></div>
+    <div class="it"><span class="no">(4)</span><zh p="tài lèi le wǒ">太累了，我</zh><span class="blank"><span class="ans" data-step="4"><zh p="yào">要</zh></span></span><zh p="xiū xi yí xià">休息一下。</zh>
+      <div class="opts" style="margin-left:50px"><span class="opt"><b>A.</b><zh p="huì">会</zh></span><span class="opt"><b>B.</b><zh p="kě yǐ">可以</zh></span><span class="opt" data-hl="4"><b>C.</b><zh p="yào">要</zh></span></div></div>
+  </div></div>
+</section>
+
+<!-- MẪU: 再见 -->
+<section class="slide bye" data-title="再见">
+  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;z-index:2">
+    <div class="box">再见</div>
+    <div class="vi t44 b">Hẹn gặp lại các bạn!</div>
+  </div>
+</section>
+
+</div><!-- /deck -->
+<script src="../../assets/js/config.js"></script>
+<script src="../../assets/js/petals.js"></script>
+<script src="../../assets/js/player.js"></script>
+</body>
+</html>
