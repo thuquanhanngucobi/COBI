@@ -326,23 +326,15 @@ body.py-on .zh:not(.keep).flip .py{visibility:hidden}
 .tf{font-size:60px}
 .matchw .ans{font-size:36px}
 .qg{margin-bottom:12px}
-/* chế độ GV: thanh trái rộng hơn + khung slide tiếp theo */
-#side .pvhead{display:none}
-#app.presenter #side{width:330px}
-#app.presenter #side .pvhead{display:block;border-bottom:1px solid var(--silver);padding-bottom:10px;margin-bottom:10px}
-#side .pvhead .lbl{font:700 13px var(--font-py);color:var(--brown);margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em}
-#side .nxt{width:100%;height:auto;aspect-ratio:16/9;position:relative;overflow:hidden;border:2px solid var(--gold-d);border-radius:6px;background:#fff}
-#side .nxt .thi{transform:scale(.2375)}
-#app.presenter #side .th .thf{width:100%;height:auto;aspect-ratio:16/9}
-#app.presenter #side .th .thi{transform:scale(.2375)}
-#side .nxt .endmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 22px var(--font-vi);color:var(--brown)}
-#side .clk{display:flex;align-items:flex-end;gap:12px;margin-top:8px}
-#side .clk small{display:block;font:600 11px var(--font-py);color:var(--brown)}
-#side .clk b{font:700 30px var(--font-py);color:var(--navy)}
-#side .clk .ctl{margin-left:auto;display:flex;gap:4px}
+/* chế độ GV (như PowerPoint Presenter View) */
+#nextPane{display:none;flex:none;width:26%;min-width:260px;background:#0e2142;padding:16px 14px;flex-direction:column;gap:8px;z-index:5}
+#app.presenter #nextPane{display:flex}
+#app.presenter #side{display:none}
+#nextPane .lbl{font:700 14px var(--font-py);color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
+#nextPane .nxt{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:2px solid var(--gold);border-radius:6px;background:#fff}
+#nextPane .nxt .thi{transform-origin:0 0}
+#nextPane .endmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 20px var(--font-vi);color:var(--brown);transform:none}
 .thn{display:none}
-#app.presenter .thn{display:block;font:600 12px var(--font-vi);color:var(--brown);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.thn b{margin-right:6px;color:var(--gold-d)}
 /* cửa sổ TV: chỉ có slide */
 body.audience #toolbar,body.audience #side{display:none!important}
 body.audience #stageWrap{cursor:none}
@@ -364,3 +356,11 @@ body.audience #stageWrap{cursor:none}
 #board.ro .tbx .gr{display:none}
 #app.presenter #side .pvhead{position:sticky;top:-10px;z-index:6;background:#f1ecdc;margin:-10px -10px 10px;padding:10px}
 #toolbar .cnt{white-space:nowrap}
+
+/* bảng công cụ vẽ: gọn 1 hàng, nằm sát thanh công cụ, không che slide */
+#popDraw{bottom:64px;padding:6px 10px;display:none;white-space:nowrap}
+#popDraw.show{display:flex;align-items:center;gap:6px}
+#popDraw .row{margin:0;gap:5px}
+#popDraw .row>label{display:none}
+#popDraw>div:last-child{display:none}
+#popDraw input[type=range]{width:70px;flex:none!important}
