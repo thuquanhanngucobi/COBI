@@ -12,7 +12,9 @@ window.COBI_COURSES = {
       { book: 'Quyển 2', no: 7, han: '你是跟谁一起去的？', title: 'Bạn đi cùng ai?',
        url: 'lessons/msutong/q2-bai7.html' },
        { book: 'Quyển 2', no: 8, han: '你会做菜吗？', title: 'Bạn biết nấu ăn không?',
-        url: 'lessons/msutong/q2-bai8.html' }
+        url: 'lessons/msutong/q2-bai8.html' },
+       { book: 'Quyển 2', no: 9, han: '你看过熊猫了吗？', title: 'Bạn nhìn thấy gấu Trúc chưa?',
+        url: 'lessons/msutong/q2-bai9.html' }
       // { book: 'Quyển 2', no: 9, han: '…', title: '…', url: 'lessons/msutong/q2-bai9.html' },
     ]
   },
