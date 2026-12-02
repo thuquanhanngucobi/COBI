@@ -261,14 +261,37 @@
       }; f.click();
     });
   }
+  /* Hình nét bút: ưu tiên file gif có sẵn (assets/img/strokes/<MÃ HEX>.gif); chưa có thì TỰ VIẾT bằng thư viện Hanzi Writer (cần Internet) */
+  var HW = null, HWLOADING = false, HWQ = [];
+  function loadHW(cb) {
+    if (HW) return cb(); HWQ.push(cb); if (HWLOADING) return; HWLOADING = true;
+    var urls = ['https://cdn.jsdelivr.net/npm/hanzi-writer@3.5.0/dist/hanzi-writer.min.js', 'https://unpkg.com/hanzi-writer@3.5.0/dist/hanzi-writer.min.js'];
+    (function next() {
+      var u = urls.shift(); if (!u) { HWLOADING = false; return; }
+      var s = document.createElement('script'); s.src = u;
+      s.onload = function () { if (window.HanziWriter) { HW = window.HanziWriter; HWQ.splice(0).forEach(function (f) { f(); }); } else next(); };
+      s.onerror = next; document.head.appendChild(s);
+    })();
+  }
   function setupStroke(e) {
     var ch = e.dataset.char; if (!ch) return;
     var hex = ch.codePointAt(0).toString(16).toUpperCase();
     var img = new Image(); img.alt = ch; img.className = 'sg';
-    img.onerror = function () { e.innerHTML = '<span class="ch">' + esc(ch) + '</span>'; };
+    e.title = 'Nhấp để xem lại nét bút';
+    function viaWriter() {
+      e.classList.add('hw'); e.innerHTML = '<span class="ch">' + esc(ch) + '</span>';
+      loadHW(function () {
+        e.innerHTML = '';
+        var wr = HW.create(e, ch, { width: 124, height: 124, padding: 8, strokeColor: '#173056', radicalColor: '#c0392b', outlineColor: '#e3d9c0', strokeAnimationSpeed: 1.1, delayBetweenStrokes: 220, showCharacter: false, showOutline: true });
+        e._play = function () { try { wr.animateCharacter(); } catch (x) { } };
+        e._play();
+      });
+    }
+    img.onerror = viaWriter;
     img.src = ASSETS + 'img/strokes/' + hex + '.gif';
-    e.appendChild(img); e.title = 'Nhấp để xem lại nét bút';
-    e.addEventListener('click', function (ev) { ev.stopPropagation(); if (img.parentNode) { var b = img.src.split('?')[0]; img.src = b + '?' + Date.now(); } });
+    e.appendChild(img);
+    e._play = function () { if (img.parentNode && !e.classList.contains('hw')) { var b = img.src.split('?')[0]; img.src = b + '?' + Date.now(); } };
+    e.addEventListener('click', function (ev) { ev.stopPropagation(); if (e._play) e._play(); });
   }
 
   /* ---------- hiện đáp án: theo thứ tự (Next) hoặc bấm từng hàng ---------- */
@@ -304,6 +327,7 @@
     if (th) { var r = th.getBoundingClientRect(), sr = side.getBoundingClientRect(); if (r.top < sr.top + 40 || r.bottom > sr.bottom - 20) side.scrollTop += r.top - sr.top - 120; }
     if (drawing) ensureInk(slides[cur]);
     updateNext(); refit();
+    $$('.stroke', slides[cur]).forEach(function (s) { if (s._play && s.classList.contains('hw')) setTimeout(s._play, 400); });
     if (!applying) sendNav();
   }
   function next() {
