@@ -372,3 +372,49 @@ body.audience #stageWrap{cursor:none}
 .toast{top:70px}
 .stroke.hw .ch{font-size:92px}
 .stroke.hw svg{width:100%;height:100%}
+
+/* ===== HSK 3 ===== */
+.vgrid.c2{max-width:1120px;margin:0 auto;gap:24px}
+.vgrid.c2 .vc{width:530px;min-height:230px}
+.vgrid.c2 .vc .zh{font-size:92px}
+.vgrid.c2 .vc .vi{font-size:30px}
+.scene{font:600 30px/1.4 var(--font-han);color:#a5322a;margin:0 0 6px;text-align:center}
+.scene .zh{font-size:1em}
+.wordhead.sub{margin-top:4px}
+.wordhead.sub .zh{font-size:66px}
+.wordhead.sub .mean{font-size:34px}
+.vocab .main .formula{font-size:40px}
+.formula small{display:block;font:600 22px var(--font-vi);color:#f3e3b3;margin-top:4px}
+.gl{font:600 30px/1.6 var(--font-vi);color:var(--brown-d)}
+.gl .s{color:#c0612a;font-weight:700}.gl .o{color:#4f8a3a;font-weight:700}.gl .t{color:var(--navy);font-weight:700}
+.gt{display:flex;flex-direction:column;gap:0;border:2px solid var(--silver);border-radius:14px;overflow:hidden;background:var(--paper)}
+.gt .r{display:grid;grid-template-columns:420px 1fr;align-items:center;border-top:1px solid var(--silver)}
+.gt .r:first-child{border-top:0}
+.gt .k{padding:14px 22px;font:600 30px var(--font-vi);color:var(--navy);background:rgba(230,236,246,.55);align-self:stretch;display:flex;align-items:center}
+.gt .v{padding:6px 24px 4px}
+.gt .v .zh{font-size:44px}
+.bank{display:flex;justify-content:center;gap:34px;flex-wrap:wrap;margin:0 0 10px;font:700 34px var(--font-han);color:#a5322a}
+.bank b{font:700 26px var(--font-py);margin-right:6px;color:var(--gold-d)}
+.bank .zh{display:inline-block;font-size:1em;color:#a5322a}
+.who2{font:700 1em var(--font-han);color:var(--navy);margin-right:.3em}
+.pic2{display:flex;gap:26px;align-items:center}
+.pic2.r{justify-content:flex-end}
+.pic2 .illus{flex:none;width:250px;height:200px}
+.pic2 .illus .em{font-size:90px}
+.pdlg{flex:1;font-size:34px;line-height:1.25;font-family:var(--font-han)}
+.pdlg>div{margin:2px 0}
+.pdlg .zh{font-size:1em}
+.pdlg .blank{min-width:3.6em}
+.exs.xs .e .zh{font-size:42px}
+.vocab.tight .wordhead .zh{font-size:84px}
+.vocab.tight .ex .zh{font-size:42px}
+.vocab.tight .exlist{margin-top:10px}
+.vocab.tight .formula{font-size:34px;padding:8px 24px}
+.gl{font-size:38px}
+/* khung 2 cột / nối cột: giới hạn chiều cao để .fitbox và nội dung không tràn khỏi slide */
+.two{min-height:0;grid-template-rows:minmax(0,1fr)}
+.two>div{min-height:0}
+.matchw{min-height:0;grid-template-rows:minmax(0,1fr)}
+.matchw .col{min-height:0}
+.matchw .m .zh{font-size:36px}
+.matchw .m{padding:4px 20px 2px}
