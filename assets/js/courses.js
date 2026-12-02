@@ -20,7 +20,9 @@ window.COBI_COURSES = {
     name: 'HSK 3 chuẩn 3.0',
     han: '三',
     sub: 'Luyện thi & giáo trình HSK 3 theo chuẩn mới 3.0',
-    lessons: []
+    lessons: [
+       { book: 'HSK 3', no: 14, han: '这本书被别人借走了', title: 'Quyển sách này bị người khác mượn mất rồi', url: 'lessons/hsk3/b14.html' }
+    ]
   },
   hsk4: {
     name: 'HSK 4 chuẩn 3.0',
