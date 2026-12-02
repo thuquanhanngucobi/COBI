@@ -347,15 +347,16 @@
     var sc = Math.min(w / W, hh / H);
     stage.style.transform = 'translate(' + ((w - W * sc) / 2) + 'px,' + ((hh - H * sc) / 2) + 'px) scale(' + sc + ')';
   }
-  function refit() {   // thu nhỏ vùng .fitbox cho vừa slide (bài khóa dài)
+  function refit() {   // thu nhỏ vùng .fitbox cho vừa slide (bài khóa dài): tìm hệ số lớn nhất mà nội dung vẫn vừa khung
     $$('.fitbox', slides[cur]).forEach(function (b) {
-      var par = b.parentElement, s = 1; b.style.width = ''; b.style.transform = 'none';
-      for (var k = 0; k < 4; k++) {
-        b.style.width = (par.clientWidth / s) + 'px';
-        var avail = par.clientHeight - b.offsetTop;
-        var nh = b.offsetHeight; if (!nh) break;
-        var ns = Math.max(.45, Math.min(1, avail / nh));
-        if (Math.abs(ns - s) < .005) break; s = ns;
+      var par = b.parentElement; b.style.transform = 'none';
+      var avail = par.clientHeight - b.offsetTop, pw = par.clientWidth;
+      function fits(s) { b.style.width = (pw / s) + 'px'; return b.offsetHeight * s <= avail + 1; }
+      var lo = .4, hi = 1, s = 1;
+      if (fits(1)) { s = 1; }
+      else {
+        for (var k = 0; k < 9; k++) { var mid = (lo + hi) / 2; if (fits(mid)) lo = mid; else hi = mid; }
+        s = lo; b.style.width = (pw / s) + 'px';
       }
       b.style.transform = s < 1 ? 'scale(' + s + ')' : 'none';
     });
