@@ -227,12 +227,12 @@
     });
 
     buildSidebar();
-    if (!AUDIENCE) buildToolbar(); else buildAudience();
+    if (!AUDIENCE) buildToolbar(); else if (!/[?&]embed=1/.test(location.search)) buildAudience();
     bindKeys();
     window.addEventListener('resize', fit);
     if (window.ResizeObserver) new ResizeObserver(fit).observe(wrap);
-    document.addEventListener('fullscreenchange', function () { setTimeout(fit, 80); });
-    window.addEventListener('beforeunload', function () { if (audWin && !audWin.closed) { try { audWin.close(); } catch (e) { } } });
+    document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && !AUDIENCE) exitFull(); setTimeout(fit, 80); });
+    
 
     var start = parseInt((location.hash || '').slice(1), 10);
     show(isNaN(start) ? 0 : start - 1, 0);
@@ -401,54 +401,31 @@
     if (on) { updateNext(); }
     setTimeout(function () { fit(); fitNext(); }, 60);
   }
-  /* Bấm toàn màn hình: nếu có màn hình thứ 2 (TV qua HDMI) → TV chiếu slide thuần, máy GV hiện chế độ GV */
-  var fsGuard = 0;
-  function goFull() { fsGuard = Date.now(); var r = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); return r && r.catch ? r.catch(function () { }) : Promise.resolve(); }
+  /* Toàn màn hình (F / ⛶) – MỘT chế độ duy nhất:
+     • Có màn hình thứ 2 (TV qua HDMI, chế độ Mở rộng/Extend): TV hiện toàn màn hình CHỈ slide đang chiếu,
+       máy GV hiện 2 khung (slide đang chiếu to + slide tiếp theo nhỏ).
+     • Chỉ có 1 màn hình: toàn màn hình bình thường. */
+  var tvLayer = null;
+  function ensureTV() {
+    if (tvLayer) return tvLayer;
+    tvLayer = h('div'); tvLayer.id = 'tvLayer';
+    var f = h('iframe'); f.setAttribute('allow', 'fullscreen'); f.setAttribute('tabindex', '-1');
+    f.src = location.href.split('#')[0].split('?')[0] + '?view=audience&embed=1#' + (cur + 1);
+    tvLayer.appendChild(f); document.body.appendChild(tvLayer); return tvLayer;
+  }
   async function enterFull() {
-    /* 1) mở cửa sổ TV và vào toàn màn hình NGAY trong lúc bấm (trình duyệt chỉ cho phép lúc này) */
-    var w = (audWin && !audWin.closed) ? audWin : null, fresh = false;
-    if (!w) {
-      try { w = window.open(location.href.split('#')[0].split('?')[0] + '?view=audience#' + (cur + 1), 'cobi-audience', 'popup=yes,width=1280,height=720'); fresh = !!w; } catch (e) { }
+    var L = ensureTV(), other = null, ext = !!(screen && screen.isExtended);
+    if (ext && window.getScreenDetails) {
+      try { var d = await window.getScreenDetails(); other = d.screens.find(function (s) { return s !== d.currentScreen; }) || null; } catch (e) { toast('Hãy bấm "Cho phép" khi trình duyệt hỏi quyền quản lý cửa sổ / màn hình, rồi bấm toàn màn hình lại.'); return; }
     }
-    goFull();
-    /* 2) nếu có màn hình thứ 2 → đưa cửa sổ TV sang đó, máy GV chuyển sang chế độ GV */
-    var second = null, hasExt = false;
-    try {
-      if (window.getScreenDetails) {
-        var d = await window.getScreenDetails();
-        hasExt = d.screens.length > 1;
-        second = d.screens.find(function (s) { return s !== d.currentScreen; });
-      } else hasExt = !!(screen && screen.isExtended);
-    } catch (e) { hasExt = !!(screen && screen.isExtended); }
-    if (hasExt && w) {
-      audWin = w; var tvb = $('#bTV'); if (tvb) tvb.classList.add('on');
-      try { if (fresh && second) { w.moveTo(second.availLeft, second.availTop); w.resizeTo(second.availWidth, second.availHeight); } } catch (e) { }
-      setPresenter(true);
-      if (!second) toast('Kéo cửa sổ vừa mở sang màn hình TV rồi bấm vào đó 1 lần để chiếu toàn màn hình.');
-    } else if (w && fresh) { try { w.close(); } catch (e) { } }
-    else if (!w && hasExt) toast('Trình duyệt chặn cửa sổ phụ: hãy cho phép pop-up cho trang này rồi bấm toàn màn hình lại.');
-    /* 3) nếu lúc mở cửa sổ phụ làm máy GV bị thoát toàn màn hình → bấm F thêm 1 lần là vào lại */
-    setTimeout(function () { if (!document.fullscreenElement) toast('Bấm F (hoặc nút ⛶) thêm 1 lần nữa để vào toàn màn hình.'); fit(); }, 900);
+    if (other) {
+      try { await L.requestFullscreen({ screen: other }); setPresenter(true); return; }
+      catch (e) { toast('Chưa chiếu được lên TV (' + (e && e.name || 'lỗi') + '). Bấm toàn màn hình thêm 1 lần nữa.'); return; }
+    }
+    try { await document.documentElement.requestFullscreen(); } catch (e) { }
+    if (!ext) toast('Chỉ thấy 1 màn hình. Nếu đã cắm cáp HDMI: nhấn phím Windows + P rồi chọn "Mở rộng" (Extend), sau đó bấm toàn màn hình lại.');
   }
-  /* nút 📺 TV: chỉ mở / đóng cửa sổ chiếu TV (không đụng toàn màn hình) → kéo sang TV, bấm vào đó 1 lần */
-  async function toggleTV() {
-    if (audWin && !audWin.closed) { try { audWin.close(); } catch (e) { } audWin = null; setPresenter(false); $('#bTV').classList.remove('on'); return; }
-    var w = null;
-    try { w = window.open(location.href.split('#')[0].split('?')[0] + '?view=audience#' + (cur + 1), 'cobi-audience', 'popup=yes,width=1280,height=720'); } catch (e) { }
-    if (!w) { toast('Trình duyệt chặn cửa sổ phụ: hãy cho phép pop-up cho trang này (biểu tượng ở thanh địa chỉ) rồi bấm 📺 TV lại.'); return; }
-    audWin = w; $('#bTV').classList.add('on'); setPresenter(true);
-    try {
-      if (window.getScreenDetails) {
-        var d = await window.getScreenDetails(), s2 = d.screens.find(function (s) { return s !== d.currentScreen; });
-        if (s2) { w.moveTo(s2.availLeft, s2.availTop); w.resizeTo(s2.availWidth, s2.availHeight); toast('Đã đưa cửa sổ sang màn hình TV – bấm vào TV 1 lần để chiếu toàn màn hình.'); return; }
-      }
-    } catch (e) { }
-    toast('Kéo cửa sổ vừa mở sang màn hình TV rồi bấm vào đó 1 lần để chiếu toàn màn hình.');
-  }
-  function exitFull() {
-    if (audWin && !audWin.closed) { try { audWin.close(); } catch (e) { } } audWin = null;
-    setPresenter(false);
-  }
+  function exitFull() { setPresenter(false); }
   function toast(t) {
     var d = h('div', 'toast', esc(t)); wrap.appendChild(d); setTimeout(function () { d.classList.add('out'); }, 6000); setTimeout(function () { d.remove(); }, 6800);
   }
@@ -470,10 +447,8 @@
       '<button class="tb" id="bPy" title="Bật/tắt pinyin (P)">拼音 Pinyin<span class="k">P</span></button>' +
       '<button class="tb" id="bDraw" title="Vẽ lên slide (D)">✎ Vẽ<span class="k">D</span></button>' +
       '<button class="tb" id="bBoard" title="Bảng trắng (B)">▭ Bảng<span class="k">B</span></button>' +
-      '<button class="tb" id="bPres" title="Hiện khung slide tiếp theo (N)">▣ Tiếp</button>' +
       '<button class="tb" id="bTimer" title="Đếm giờ">⏱</button>' +
       '<button class="tb" id="bPetal" title="Cánh hoa rơi (E)">✿</button>' +
-      '<button class="tb" id="bTV" title="Mở / đóng cửa sổ chiếu TV (T)">📺 TV</button>' +
       '<button class="tb" id="bFull" title="Toàn màn hình (F)">⛶</button>' +
       '<button class="tb" id="bHelp" title="Phím tắt">?</button>';
     wrap.appendChild(toolbar);
@@ -501,9 +476,8 @@
     $('#bPy').onclick = function () { togglePy(); };
     $('#bDraw').onclick = function () { toggleDraw(); };
     $('#bBoard').onclick = toggleBoard;
-    $('#bPres').onclick = function () { setPresenter(!app.classList.contains('presenter')); $('#bPres').classList.toggle('on', app.classList.contains('presenter')); };
     $('#bPetal').onclick = function () { togglePetal(); };
-    $('#bFull').onclick = toggleFull; $('#bTV').onclick = toggleTV;
+    $('#bFull').onclick = toggleFull;
     $('#bTimer').onclick = function () { popToggle('popTimer'); };
     $('#bHelp').onclick = function () { popToggle('popHelp'); };
 
@@ -547,7 +521,7 @@
   function togglePy() { setPy(!document.body.classList.contains('py-on')); send({ t: 'py', on: document.body.classList.contains('py-on') }); }
   function setPetal(off) { var p = $('#stage .petals'); if (p) p.classList.toggle('off', !!off); var b = $('#bPetal'); if (b) b.classList.toggle('on', p && !off); }
   function togglePetal() { var p = $('#stage .petals'); if (!p) return; setPetal(!p.classList.contains('off')); send({ t: 'petal', off: p.classList.contains('off') }); }
-  function toggleFull() { if (AUDIENCE) { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () { }); } else if (document.fullscreenElement) document.exitFullscreen(); else if (audWin && !audWin.closed) goFull(); else enterFull(); }
+  function toggleFull() { if (AUDIENCE) return; if (document.fullscreenElement) document.exitFullscreen(); else enterFull(); }
 
   /* ---------- vẽ trực tiếp lên slide ---------- */
   var inkT = 0;
@@ -775,13 +749,11 @@
       else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); prev(); }
       else if (k === 'Home') show(0, 0); else if (k === 'End') show(slides.length - 1, 0);
       else if (k === 'f' || k === 'F') toggleFull();
-      else if ((k === 't' || k === 'T') && !AUDIENCE) toggleTV();
       else if (AUDIENCE) return;
       else if (k === 'p' || k === 'P') togglePy();
       else if (k === 'd' || k === 'D') toggleDraw();
       else if (k === 'b' || k === 'B') toggleBoard();
       else if (k === 's' || k === 'S') toggleSide();
-      else if (k === 'n' || k === 'N') $('#bPres').click();
       else if (k === 'e' || k === 'E') togglePetal();
       else if (k === 'Escape') { if (drawing) toggleDraw(false); popToggle(); }
     });
