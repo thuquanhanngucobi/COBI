@@ -415,25 +415,30 @@
     if (!w) { toast('Chrome đang chặn cửa sổ phụ. Bấm biểu tượng cửa sổ bị chặn ở thanh địa chỉ → chọn "Luôn cho phép", rồi bấm toàn màn hình lại.'); return; }
     audWin = w; setPresenter(true);
     var iv = setInterval(function () { if (!audWin || audWin.closed) { clearInterval(iv); audWin = null; setPresenter(false); } }, 800);
-    /* 2) phần bất đồng bộ: tìm màn hình TV và đưa cửa sổ sang đó */
-    (async function () {
-      var other = null, info = '';
+    /* 2) tìm màn hình TV và đưa cửa sổ sang đó (tự làm lại khi cắm / bật "Mở rộng" sau) */
+    var shown = false;
+    async function place(auto) {
+      if (!audWin || audWin.closed) return;
+      var other = null, info = '', d = null;
       try {
         if (window.getScreenDetails) {
-          var d = await window.getScreenDetails(), ck = scrKey(d.currentScreen);
-          var others = d.screens.filter(function (s) { return scrKey(s) !== ck; });
+          d = await window.getScreenDetails();
+          var ck = scrKey(d.currentScreen), others = d.screens.filter(function (s) { return scrKey(s) !== ck; });
           other = others.find(function (s) { return !s.isPrimary; }) || others[0] || null;
           info = 'Máy thấy ' + d.screens.length + ' màn hình. ';
+          try { if (!d._cobi) { d._cobi = 1; d.addEventListener('screenschange', function () { place(true); }); } } catch (e2) { }
         }
       } catch (e) { toast('Chrome chưa được cấp quyền quản lý màn hình: bấm biểu tượng ổ khóa cạnh thanh địa chỉ → Cài đặt trang web → "Quản lý cửa sổ" = Cho phép. Hoặc kéo cửa sổ TV sang TV bằng tay.'); return; }
       if (!other) {
-        toast((info || '') + 'Chỉ thấy 1 màn hình. Nếu đã cắm HDMI: nhấn Windows + P → chọn "Mở rộng" (Extend) — KHÔNG chọn "Nhân bản" (Duplicate). Sau đó tắt rồi bấm toàn màn hình lại.');
+        if (!auto) toast((info || '') + 'Chỉ thấy 1 màn hình. Nếu đã cắm HDMI: nhấn Windows + P → chọn "Mở rộng" (Extend). Khi bật xong, cửa sổ TV sẽ tự chuyển sang TV, không cần bấm lại.');
         return;
       }
-      try { w.moveTo(other.availLeft, other.availTop); w.resizeTo(other.availWidth, other.availHeight); } catch (e) { }
-      try { await w.document.documentElement.requestFullscreen({ screen: other }); toast(info + 'Đã chiếu toàn màn hình lên TV.'); }
-      catch (e) { toast(info + 'Đã đưa cửa sổ sang TV. Bấm chuột vào cửa sổ TV 1 lần để nó toàn màn hình.'); }
-    })();
+      try { audWin.moveTo(other.availLeft, other.availTop); audWin.resizeTo(other.availWidth, other.availHeight); } catch (e) { }
+      try { await audWin.document.documentElement.requestFullscreen({ screen: other }); toast(info + 'Đã chiếu toàn màn hình lên TV.'); }
+      catch (e) { toast(info + 'Đã đưa cửa sổ sang TV. Nếu muốn bỏ thanh tiêu đề: bấm chuột vào cửa sổ TV 1 lần (hoặc nhấn F11 trên TV).'); }
+    }
+    place(false);
+    try { screen.addEventListener('change', function () { place(true); }); } catch (e) { }
   }
   window.addEventListener('beforeunload', function () { try { if (audWin && !audWin.closed) audWin.close(); } catch (e) { } });
   function exitFull() { try { if (audWin && !audWin.closed) audWin.close(); } catch (e) { } audWin = null; setPresenter(false); }
@@ -441,11 +446,14 @@
     var d = h('div', 'toast', esc(t)); wrap.appendChild(d); setTimeout(function () { d.classList.add('out'); }, 6000); setTimeout(function () { d.remove(); }, 6800);
   }
   function buildAudience() {
-    var hint = h('div', 'audhint', 'Bấm vào đây để chiếu toàn màn hình');
+    var hint = h('div', 'audhint', 'Bấm 1 lần để toàn màn hình (hoặc F11)');
     wrap.appendChild(hint);
-    function go() { if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () { }); hint.remove(); }
+    function rm() { hint.remove(); }
+    function go() { if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () { }); rm(); }
     document.addEventListener('click', go, { once: true });
-    document.addEventListener('fullscreenchange', function () { if (document.fullscreenElement) hint.remove(); });
+    document.addEventListener('keydown', go, { once: true });
+    setTimeout(rm, 5000);
+    document.addEventListener('fullscreenchange', function () { if (document.fullscreenElement) rm(); });
   }
 
   /* ---------- thanh công cụ ---------- */
