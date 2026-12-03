@@ -10,9 +10,9 @@ window.COBI_COURSES = {
     han: '汉',
     sub: 'Hán ngữ toàn diện – Khóa sơ cấp 1',
     lessons: [
-      // { book: 'Quyển 2', no: 7, han: '你是跟谁一起去的？', title: 'Bạn đi cùng ai?', url: 'lessons/msutong/q2-bai7.html' },
-      { book: 'Quyển 2', no: 8, han: '你会做菜吗？', title: 'Bạn biết nấu ăn không?', url: 'lessons/msutong/q2-bai8.html' }
-      // { book: 'Quyển 2', no: 9, han: '你看过熊猫了吗？', title: 'Bạn nhìn thấy gấu trúc chưa?', url: 'lessons/msutong/q2-bai9.html' }
+       { book: 'Quyển 2', no: 7, han: '你是跟谁一起去的？', title: 'Bạn đi cùng ai?', url: 'lessons/msutong/q2-bai7.html' },
+      { book: 'Quyển 2', no: 8, han: '你会做菜吗？', title: 'Bạn biết nấu ăn không?', url: 'lessons/msutong/q2-bai8.html' },
+      { book: 'Quyển 2', no: 9, han: '你看过熊猫了吗？', title: 'Bạn nhìn thấy gấu trúc chưa?', url: 'lessons/msutong/q2-bai9.html' }
     ]
   },
   hsk3: {
@@ -20,8 +20,8 @@ window.COBI_COURSES = {
     han: '三',
     sub: 'Luyện thi & giáo trình HSK 3 theo chuẩn mới 3.0',
     lessons: [
-      { book: 'HSK 3', no: 14, han: '这本书被别人借走了', title: 'Quyển sách này bị người khác mượn mất rồi', url: 'lessons/hsk3/b14.html' }
-      // { book: 'HSK 3', no: 15, han: '我是半个南京人', title: 'Tôi là một nửa người Nam Kinh', url: 'lessons/hsk3/b15.html' }
+      { book: 'HSK 3', no: 14, han: '这本书被别人借走了', title: 'Quyển sách này bị người khác mượn mất rồi', url: 'lessons/hsk3/b14.html' },
+      { book: 'HSK 3', no: 15, han: '我是半个南京人', title: 'Tôi là một nửa người Nam Kinh', url: 'lessons/hsk3/b15.html' }
     ]
   },
   hsk4: {
