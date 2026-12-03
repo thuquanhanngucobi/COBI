@@ -478,3 +478,9 @@ body.py-off .zh:not(.keep):not(.flip) .py{width:0}
 .vocab.tight .ex .zh{font-size:56px}
 .exs.xs .e .zh{font-size:42px}
 .two .exs .e .zh{font-size:38px}
+
+/* ===== Lớp chiếu TV (chỉ hiện khi toàn màn hình lên TV) ===== */
+#tvLayer{position:fixed;left:-99999px;top:0;width:1280px;height:720px;background:#000;z-index:-1;overflow:hidden}
+#tvLayer iframe{width:100%;height:100%;border:0;display:block;pointer-events:none}
+#tvLayer:fullscreen{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:99999}
+#tvLayer:-webkit-full-screen{width:100vw;height:100vh}
