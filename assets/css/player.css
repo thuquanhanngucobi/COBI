@@ -418,3 +418,31 @@ body.audience #stageWrap{cursor:none}
 .matchw .col{min-height:0}
 .matchw .m .zh{font-size:36px}
 .matchw .m{padding:4px 20px 2px}
+
+/* ===== đồng nhất ví dụ, to hơn; pinyin ẩn thì chữ Hán khít lại ===== */
+body.py-off .zh:not(.keep):not(.flip) .py{width:0}
+.ex,.ex.key{display:grid;grid-template-columns:minmax(380px,auto) 1fr;gap:30px;align-items:center;margin:0;padding:0;border:0;background:none;border-radius:0}
+.ex .zh,.ex.key .zh{font-size:56px;font-weight:400}
+.ex .vi,.ex.key .vi{display:inline;font-size:28px;margin:0}
+.exlist{gap:12px;margin-top:26px}
+.exlist.cols .ex,.exlist.cols .ex.key{display:block}
+.exlist.cols .ex .zh,.exlist.cols .ex.key .zh{font-size:50px}
+.vgrd{grid-template-rows:minmax(0,1fr)}
+.vgrd>.main{min-height:0}
+.vgrd.one{grid-template-columns:1fr}
+.vocab.hsk .wordhead .zh{font-size:120px}
+.vocab.hsk .wordhead .pm .mean{font-size:42px}
+.vocab.hsk .exlist{gap:18px;margin-top:34px}
+.vocab.hsk .ex,.vocab.hsk .ex.key{display:block}
+.vocab.hsk .ex .zh{font-size:68px}
+.vocab.hsk.tight .ex .zh{font-size:58px}
+.vocab.hsk .wordhead.sub .zh{font-size:76px}
+.vocab.hsk .formula{font-size:46px}
+/* ô trống dài (hội thoại): đáp án hiện ngay trên gạch chân, không che dòng trên */
+.blank.long{position:static;display:inline-block;min-width:7em;max-width:100%;text-align:left;padding:0 .3em;vertical-align:baseline}
+.blank.long .ans{position:static;display:inline;background:none;visibility:hidden}
+.blank.long .ans.shown{visibility:visible}
+.cloze .it>div>div{margin:2px 0}
+.vgrd{grid-template-columns:minmax(0,1fr) 310px}
+.vgrd.one{grid-template-columns:minmax(0,1fr)}
+.vgrd>.main{min-width:0}
