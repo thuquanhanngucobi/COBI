@@ -598,22 +598,23 @@
     ensureBoard(); loadPinyinLib();
     app.classList.toggle('board-on');
     $('#bBoard').classList.toggle('on', app.classList.contains('board-on'));
-    setTimeout(function () { fit(); BD.resize(); BD.emit(true); }, 30);
+    setTimeout(function () { BD.resize(); BD.emit(true); }, 30);
   }
   function buildBoard(ro) {
     var el = h('aside'); el.id = 'board';
     el.innerHTML =
-      (ro ? '' : '<div id="bhandle"></div>') +
-      (ro ? '' : '<div id="bhead"><b>Bảng trắng</b>' +
-        '<button class="chip on" data-t="pen">Bút</button><button class="chip" data-t="text">Gõ chữ</button><button class="chip" data-t="er">Tẩy</button>' +
+      (ro ? '' : '<div id="bhead"><div class="r1"><span id="bmove" title="Kéo để di chuyển tờ giấy">✥ Giấy A4</span>' +
+        '<button class="chip" data-t="pen">Bút</button><button class="chip on" data-t="text">Gõ chữ</button><button class="chip" data-t="er">Tẩy</button>' +
         ['#173056', '#c0392b', '#1d7a3a', '#6b4630', '#111111'].map(function (c, i) { return '<button class="sw' + (i === 0 ? ' on' : '') + '" data-c="' + c + '" style="background:' + c + '"></button>'; }).join('') +
-        '<input type="range" id="bSize" min="2" max="14" value="4" style="width:70px">' +
-        '<button class="chip on" id="bPyT" title="Tự thêm pinyin cho chữ Hán gõ vào">Pinyin tự động</button>' +
-        '<button class="chip" id="bGrid">Ô điền: 田字格</button><button class="chip" id="bUndo">↶</button><button class="chip" id="bClear">Xóa hết</button><button class="chip" id="bClose">✕</button></div>') +
-      '<div class="bsurf g-tian" id="bsurf"><canvas></canvas><div class="tl"></div></div>';
-    $('#main').appendChild(el);
+        '<button class="chip" id="bClose" title="Đóng">✕</button></div>' +
+        '<div class="r2"><label>Cỡ chữ <input type="range" id="bFs" min="3" max="20" step="0.5" value="6" style="width:96px"></label>' +
+        '<label>Nét <input type="range" id="bSize" min="2" max="14" value="4" style="width:56px"></label>' +
+        '<button class="chip on" id="bPyT" title="Tự thêm pinyin cho chữ Hán gõ vào">Pinyin</button>' +
+        '<button class="chip" id="bGrid">Ô điền: Trắng</button><button class="chip" id="bUndo">↶</button><button class="chip" id="bClear">Xóa hết</button></div></div>') +
+      '<div class="bsurf" id="bsurf"><canvas></canvas><div class="tl"></div>' + (ro ? '' : '<span id="bresize" title="Kéo để đổi cỡ tờ giấy"></span>') + '</div>';
+    $('#main').appendChild(el); el.style.left = '58%'; el.style.top = '9%'; el.style.width = '29%';
     var surf = $('#bsurf', el), cv = $('canvas', surf), ctx = cv.getContext('2d'), tl = $('.tl', surf);
-    var B = { tool: 'pen', color: '#173056', size: 4, strokes: [], texts: [], stack: [], live: null, grid: 0, py: true, nid: 1 };
+    var B = { tool: 'text', color: '#173056', size: 4, strokes: [], texts: [], stack: [], live: null, grid: 2, py: true, nid: 1, fs: .06, sel: null };
     var grids = [['g-tian', 'Ô điền: 田字格'], ['g-lines', 'Ô điền: Dòng kẻ'], ['', 'Ô điền: Trắng']];
     var eT = 0, eTimer = null;
 
@@ -632,11 +633,13 @@
       else { ctx.beginPath(); ctx.moveTo(p[from][0] * s, p[from][1] * s); for (var i = from + 1; i < p.length; i++) ctx.lineTo(p[i][0] * s, p[i][1] * s); ctx.stroke(); }
       ctx.restore();
     }
+    function geo() { var m = $('#main'); return { x: el.offsetLeft / m.clientWidth, y: el.offsetTop / m.clientHeight, w: el.offsetWidth / m.clientWidth }; }
+    function setGeo(g) { el.style.left = (g.x * 100) + '%'; el.style.top = (g.y * 100) + '%'; el.style.width = (g.w * 100) + '%'; }
     function pos(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / B.w, (e.clientY - r.top) / B.w]; }
     function state() {
       return {
-        open: app.classList.contains('board-on'), bw: el.offsetWidth / Math.max(1, window.innerWidth), grid: B.grid, py: B.py,
-        strokes: B.strokes, texts: B.texts.map(function (t) { return { id: t.id, x: t.x, y: t.y, html: t.html, color: t.color }; })
+        open: app.classList.contains('board-on'), geo: geo(), grid: B.grid, py: B.py,
+        strokes: B.strokes, texts: B.texts.map(function (t) { return { id: t.id, x: t.x, y: t.y, html: t.html, color: t.color, fs: t.fs }; })
       };
     }
     function emit(force) {
@@ -644,7 +647,7 @@
       if (!force && now - eT < 60) { clearTimeout(eTimer); eTimer = setTimeout(function () { emit(true); }, 70); return; }
       eT = now; send({ t: 'board', s: state() });
     }
-    function placeTexts() { B.texts.forEach(function (t) { if (t.node) { t.node.style.left = (t.x * B.w) + 'px'; t.node.style.top = (t.y * B.w) + 'px'; } }); }
+    function placeTexts() { B.texts.forEach(function (t) { if (t.node) { t.node.style.setProperty('--fs', t.fs || .06); t.node.style.left = (t.x * B.w) + 'px'; t.node.style.top = (t.y * B.w) + 'px'; } }); }
     function applyGrid() {
       surf.classList.remove('g-tian', 'g-lines'); if (grids[B.grid][0]) surf.classList.add(grids[B.grid][0]);
       var g = $('#bGrid', el); if (g) g.textContent = grids[B.grid][1];
@@ -667,16 +670,20 @@
     }
     function mkNode(t) {
       var b = h('div', 'tbx'); b.style.color = t.color || ''; 
-      b.innerHTML = (ro ? '' : '<span class="gr" title="Kéo để di chuyển">✥</span>') + '<div class="pv"></div>' + (ro ? '' : '<div class="tx" contenteditable="true" spellcheck="false" title="Gõ chữ Hán / Việt / pinyin tại đây"></div>');
+      b.innerHTML = (ro ? '' : '<span class="gr" title="Kéo để di chuyển">✥</span><span class="fsb"><b data-d="-1" title="Chữ nhỏ lại">A−</b><b data-d="1" title="Chữ to lên">A+</b></span>') + '<div class="pv"></div>' + (ro ? '' : '<div class="tx" contenteditable="true" spellcheck="false" title="Gõ chữ Hán / Việt / pinyin tại đây"></div>');
       t.node = b; tl.appendChild(b); return b;
     }
     function addText(x, y, focus) {
-      var t = { id: B.nid++, x: x, y: y, raw: '', html: '', color: B.color }; B.texts.push(t); B.stack.push({ t: t });
+      var t = { id: B.nid++, x: x, y: y, raw: '', html: '', color: B.color, fs: B.fs }; B.texts.push(t); B.stack.push({ t: t });
       var b = mkNode(t), tx = $('.tx', b); b.classList.add('editing'); placeTexts();
       function upd() { t.raw = tx.innerText.replace(/\n$/, ''); render(t); emit(); }
       tx.addEventListener('input', upd);
       tx.addEventListener('compositionend', upd);
-      tx.addEventListener('focus', function () { b.classList.add('editing'); tx.textContent = t.raw; });
+      function sel() { B.sel = t; var f = $('#bFs', el); if (f) f.value = Math.round(t.fs * 1000) / 10; }
+      $$('.fsb b', b).forEach(function (q) {
+        q.addEventListener('pointerdown', function (e) { e.preventDefault(); e.stopPropagation(); t.fs = Math.max(.03, Math.min(.2, t.fs * (q.dataset.d > 0 ? 1.12 : 1 / 1.12))); B.fs = t.fs; sel(); placeTexts(); emit(true); });
+      });
+      tx.addEventListener('focus', function () { b.classList.add('editing'); tx.textContent = t.raw; sel(); });
       tx.addEventListener('blur', function () {
         t.raw = tx.innerText.replace(/\n$/, ''); b.classList.remove('editing');
         if (!t.raw.trim()) { b.remove(); B.texts.splice(B.texts.indexOf(t), 1); } else render(t); emit(true);
@@ -706,13 +713,26 @@
       };
       $('#bClear', el).onclick = function () { B.strokes = []; B.texts = []; B.stack = []; tl.innerHTML = ''; paint(); emit(true); };
       $('#bClose', el).onclick = toggleBoard;
-      $('#bhandle', el).addEventListener('pointerdown', function (e) {
-        e.preventDefault(); this.setPointerCapture(e.pointerId);
-        var mv = function (ev) { var w = Math.max(280, Math.min(innerWidth * .75, innerWidth - ev.clientX)); el.style.setProperty('--bw', w + 'px'); fit(); rs(); emit(); };
-        var up = function () { this.removeEventListener('pointermove', mv); this.removeEventListener('pointerup', up); emit(true); }.bind(this);
-        this.addEventListener('pointermove', mv); this.addEventListener('pointerup', up);
+      $('#bFs', el).oninput = function () { var v = +this.value / 100; B.fs = v; if (B.sel && B.texts.indexOf(B.sel) >= 0) { B.sel.fs = v; placeTexts(); } emit(); };
+      function dragBoard(e) {
+        if (e.target.closest('button,input,label')) return; e.preventDefault();
+        var m = $('#main'), sx = e.clientX, sy = e.clientY, ox = el.offsetLeft, oy = el.offsetTop;
+        function mv(ev) {
+          var nx = Math.max(-el.offsetWidth * .8, Math.min(m.clientWidth - 80, ox + ev.clientX - sx)), ny = Math.max(56, Math.min(m.clientHeight - 40, oy + ev.clientY - sy));
+          el.style.left = (nx / m.clientWidth * 100) + '%'; el.style.top = (ny / m.clientHeight * 100) + '%'; emit();
+        }
+        function up() { document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); emit(true); }
+        document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up);
+      }
+      $('#bhead', el).addEventListener('pointerdown', dragBoard);
+      $('#bresize', el).addEventListener('pointerdown', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        var m = $('#main'), sx = e.clientX, ow = el.offsetWidth;
+        function mv(ev) { var w = Math.max(300, Math.min(m.clientWidth * .95, ow + ev.clientX - sx)); el.style.width = (w / m.clientWidth * 100) + '%'; emit(); }
+        function up() { document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); emit(true); }
+        document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up);
       });
-      applyPy(); applyGrid();
+      surf.classList.add('t-text'); applyPy(); applyGrid();
     } else { el.classList.add('ro'); }
     if (window.ResizeObserver) new ResizeObserver(rs).observe(surf);
 
@@ -720,10 +740,10 @@
       resize: rs, emit: emit, state: state,
       apply: function (s) {            // cửa sổ TV nhận trạng thái bảng từ máy GV
         app.classList.toggle('board-on', !!s.open);
-        el.style.setProperty('--bw', Math.round(s.bw * window.innerWidth) + 'px');
+        setGeo(s.geo || { x: .58, y: .09, w: .29 });
         B.grid = s.grid; applyGrid(); B.py = s.py; applyPy();
         B.strokes = s.strokes; tl.innerHTML = ''; B.texts = [];
-        s.texts.forEach(function (d) { var t = { id: d.id, x: d.x, y: d.y, html: d.html, raw: '', color: d.color }; B.texts.push(t); var n = mkNode(t); $('.pv', n).innerHTML = d.html; });
+        s.texts.forEach(function (d) { var t = { id: d.id, x: d.x, y: d.y, html: d.html, raw: '', color: d.color, fs: d.fs || .06 }; B.texts.push(t); var n = mkNode(t); $('.pv', n).innerHTML = d.html; });
         setTimeout(function () { fit(); rs(); }, 20);
       }
     };
