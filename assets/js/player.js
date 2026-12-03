@@ -413,17 +413,25 @@
     f.src = location.href.split('#')[0].split('?')[0] + '?view=audience&embed=1#' + (cur + 1);
     tvLayer.appendChild(f); document.body.appendChild(tvLayer); return tvLayer;
   }
+  function scrKey(s) { return [s.left, s.top, s.width, s.height].join('x'); }
   async function enterFull() {
-    var L = ensureTV(), other = null, ext = !!(screen && screen.isExtended);
-    if (ext && window.getScreenDetails) {
-      try { var d = await window.getScreenDetails(); other = d.screens.find(function (s) { return s !== d.currentScreen; }) || null; } catch (e) { toast('Hãy bấm "Cho phép" khi trình duyệt hỏi quyền quản lý cửa sổ / màn hình, rồi bấm toàn màn hình lại.'); return; }
+    var L = ensureTV(), other = null, info = '';
+    if (window.getScreenDetails) {
+      try {
+        var d = await window.getScreenDetails(), cur = d.currentScreen, ck = scrKey(cur);
+        /* chọn màn hình KHÁC màn hình đang đặt cửa sổ (so theo toạ độ, không so theo object) */
+        var others = d.screens.filter(function (s) { return scrKey(s) !== ck; });
+        other = others.find(function (s) { return !s.isPrimary; }) || others[0] || null;
+        info = 'Phát hiện ' + d.screens.length + ' màn hình: ' + d.screens.map(function (s) { return (s.label || '?') + ' ' + s.width + '×' + s.height + (s.isPrimary ? ' (chính)' : ''); }).join(' | ');
+      } catch (e) { toast('Hãy bấm "Cho phép" khi Chrome hỏi quyền quản lý cửa sổ (hoặc biểu tượng ở thanh địa chỉ), rồi bấm toàn màn hình lại.'); return; }
     }
     if (other) {
-      try { await L.requestFullscreen({ screen: other }); setPresenter(true); return; }
-      catch (e) { toast('Chưa chiếu được lên TV (' + (e && e.name || 'lỗi') + '). Bấm toàn màn hình thêm 1 lần nữa.'); return; }
+      try { await L.requestFullscreen({ screen: other }); setPresenter(true); toast(info + ' → TV: ' + (other.label || other.width + '×' + other.height)); return; }
+      catch (e) { toast('Chưa chiếu được lên TV (' + (e && e.name || 'lỗi') + '). ' + info); }
     }
+    /* không có màn hình thứ 2: toàn màn hình bình thường (vẫn dùng đủ công cụ vẽ / bảng) */
     try { await document.documentElement.requestFullscreen(); } catch (e) { }
-    if (!ext) toast('Chỉ thấy 1 màn hình. Nếu đã cắm cáp HDMI: nhấn phím Windows + P rồi chọn "Mở rộng" (Extend), sau đó bấm toàn màn hình lại.');
+    toast((info || 'Không đọc được danh sách màn hình') + '. Chỉ thấy 1 màn hình → chiếu toàn màn hình bình thường. Nếu đã cắm HDMI: nhấn Windows+P → "Mở rộng" (Extend).');
   }
   function exitFull() { setPresenter(false); }
   function toast(t) {
