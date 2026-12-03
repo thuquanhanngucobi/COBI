@@ -231,7 +231,7 @@
     bindKeys();
     window.addEventListener('resize', fit);
     if (window.ResizeObserver) new ResizeObserver(fit).observe(wrap);
-    document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && !AUDIENCE && Date.now() - fsGuard > 2500) exitFull(); setTimeout(fit, 80); });
+    document.addEventListener('fullscreenchange', function () { setTimeout(fit, 80); });
     window.addEventListener('beforeunload', function () { if (audWin && !audWin.closed) { try { audWin.close(); } catch (e) { } } });
 
     var start = parseInt((location.hash || '').slice(1), 10);
@@ -421,7 +421,7 @@
       } else hasExt = !!(screen && screen.isExtended);
     } catch (e) { hasExt = !!(screen && screen.isExtended); }
     if (hasExt && w) {
-      audWin = w;
+      audWin = w; var tvb = $('#bTV'); if (tvb) tvb.classList.add('on');
       try { if (fresh && second) { w.moveTo(second.availLeft, second.availTop); w.resizeTo(second.availWidth, second.availHeight); } } catch (e) { }
       setPresenter(true);
       if (!second) toast('Kéo cửa sổ vừa mở sang màn hình TV rồi bấm vào đó 1 lần để chiếu toàn màn hình.');
@@ -429,6 +429,21 @@
     else if (!w && hasExt) toast('Trình duyệt chặn cửa sổ phụ: hãy cho phép pop-up cho trang này rồi bấm toàn màn hình lại.');
     /* 3) nếu lúc mở cửa sổ phụ làm máy GV bị thoát toàn màn hình → bấm F thêm 1 lần là vào lại */
     setTimeout(function () { if (!document.fullscreenElement) toast('Bấm F (hoặc nút ⛶) thêm 1 lần nữa để vào toàn màn hình.'); fit(); }, 900);
+  }
+  /* nút 📺 TV: chỉ mở / đóng cửa sổ chiếu TV (không đụng toàn màn hình) → kéo sang TV, bấm vào đó 1 lần */
+  async function toggleTV() {
+    if (audWin && !audWin.closed) { try { audWin.close(); } catch (e) { } audWin = null; setPresenter(false); $('#bTV').classList.remove('on'); return; }
+    var w = null;
+    try { w = window.open(location.href.split('#')[0].split('?')[0] + '?view=audience#' + (cur + 1), 'cobi-audience', 'popup=yes,width=1280,height=720'); } catch (e) { }
+    if (!w) { toast('Trình duyệt chặn cửa sổ phụ: hãy cho phép pop-up cho trang này (biểu tượng ở thanh địa chỉ) rồi bấm 📺 TV lại.'); return; }
+    audWin = w; $('#bTV').classList.add('on'); setPresenter(true);
+    try {
+      if (window.getScreenDetails) {
+        var d = await window.getScreenDetails(), s2 = d.screens.find(function (s) { return s !== d.currentScreen; });
+        if (s2) { w.moveTo(s2.availLeft, s2.availTop); w.resizeTo(s2.availWidth, s2.availHeight); toast('Đã đưa cửa sổ sang màn hình TV – bấm vào TV 1 lần để chiếu toàn màn hình.'); return; }
+      }
+    } catch (e) { }
+    toast('Kéo cửa sổ vừa mở sang màn hình TV rồi bấm vào đó 1 lần để chiếu toàn màn hình.');
   }
   function exitFull() {
     if (audWin && !audWin.closed) { try { audWin.close(); } catch (e) { } } audWin = null;
@@ -458,6 +473,7 @@
       '<button class="tb" id="bPres" title="Hiện khung slide tiếp theo (N)">▣ Tiếp</button>' +
       '<button class="tb" id="bTimer" title="Đếm giờ">⏱</button>' +
       '<button class="tb" id="bPetal" title="Cánh hoa rơi (E)">✿</button>' +
+      '<button class="tb" id="bTV" title="Mở / đóng cửa sổ chiếu TV (T)">📺 TV</button>' +
       '<button class="tb" id="bFull" title="Toàn màn hình (F)">⛶</button>' +
       '<button class="tb" id="bHelp" title="Phím tắt">?</button>';
     wrap.appendChild(toolbar);
@@ -487,7 +503,7 @@
     $('#bBoard').onclick = toggleBoard;
     $('#bPres').onclick = function () { setPresenter(!app.classList.contains('presenter')); $('#bPres').classList.toggle('on', app.classList.contains('presenter')); };
     $('#bPetal').onclick = function () { togglePetal(); };
-    $('#bFull').onclick = toggleFull;
+    $('#bFull').onclick = toggleFull; $('#bTV').onclick = toggleTV;
     $('#bTimer').onclick = function () { popToggle('popTimer'); };
     $('#bHelp').onclick = function () { popToggle('popHelp'); };
 
@@ -759,6 +775,7 @@
       else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); prev(); }
       else if (k === 'Home') show(0, 0); else if (k === 'End') show(slides.length - 1, 0);
       else if (k === 'f' || k === 'F') toggleFull();
+      else if ((k === 't' || k === 'T') && !AUDIENCE) toggleTV();
       else if (AUDIENCE) return;
       else if (k === 'p' || k === 'P') togglePy();
       else if (k === 'd' || k === 'D') toggleDraw();
