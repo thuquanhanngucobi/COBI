@@ -484,3 +484,5 @@ body.py-off .zh:not(.keep):not(.flip) .py{width:0}
 #tvLayer iframe{width:100%;height:100%;border:0;display:block;pointer-events:none}
 #tvLayer:fullscreen{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:99999}
 #tvLayer:-webkit-full-screen{width:100vw;height:100vh}
+
+.audhint{left:auto!important;right:14px;bottom:auto!important;top:10px;transform:none!important;padding:5px 12px!important;font-size:13px!important;opacity:.75;border-radius:14px!important}
