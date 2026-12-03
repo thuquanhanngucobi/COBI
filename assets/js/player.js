@@ -209,6 +209,7 @@
       var a = h('audio'); a.controls = true; a.preload = 'none'; a.src = e.dataset.src;
       e.innerHTML = '🔊 Nghe'; e.appendChild(a);
     });
+    $$('.vocab .main', stage).forEach(function (m) { m.classList.add('fitbox'); });
     vcList = $$('.vc', stage);
     /* hàng có đáp án → bấm vào hàng đó để hiện/ẩn đáp án của hàng */
     $$('.it,.qg,.m,.blank', stage).forEach(function (r) { if (r.querySelector('[data-step],[data-hl]') || r.hasAttribute('data-step')) r.classList.add('revealable'); });
@@ -350,8 +351,8 @@
   function refit() {   // thu nhỏ vùng .fitbox cho vừa slide (bài khóa dài): tìm hệ số lớn nhất mà nội dung vẫn vừa khung
     $$('.fitbox', slides[cur]).forEach(function (b) {
       var par = b.parentElement; b.style.transform = 'none';
-      var avail = par.clientHeight - b.offsetTop, pw = par.clientWidth;
-      function fits(s) { b.style.width = (pw / s) + 'px'; return b.offsetHeight * s <= avail + 1; }
+      b.style.width = ''; var avail = par.clientHeight - b.offsetTop, pw = b.offsetWidth;
+      function fits(s) { b.style.width = (pw / s) + 'px'; return Math.max(b.offsetHeight, b.scrollHeight) * s <= avail + 1; }
       var lo = .4, hi = 1, s = 1;
       if (fits(1)) { s = 1; }
       else {
