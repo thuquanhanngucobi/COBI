@@ -446,3 +446,35 @@ body.py-off .zh:not(.keep):not(.flip) .py{width:0}
 .vgrd{grid-template-columns:minmax(0,1fr) 310px}
 .vgrd.one{grid-template-columns:minmax(0,1fr)}
 .vgrd>.main{min-width:0}
+
+/* ===== Bảng trắng = tờ giấy A4 nổi, kéo được trên slide ===== */
+#board{display:none;position:absolute;z-index:60;min-width:300px;flex:none;background:transparent;filter:drop-shadow(0 10px 26px rgba(0,0,0,.45))}
+#app.board-on #board{display:flex;flex-direction:column}
+#bhandle{display:none}
+#bhead{display:block;padding:6px 8px;border-radius:10px 10px 0 0;cursor:move}
+#bhead .r1,#bhead .r2{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#bhead .r2{margin-top:6px}
+#bhead label{display:flex;align-items:center;gap:4px;font:600 12px var(--font-py)}
+#bmove{font:400 20px var(--font-brush);color:var(--gold);margin-right:6px;user-select:none}
+.bsurf{flex:none;width:100%;aspect-ratio:210/297;border:1px solid var(--silver-d);background-color:#fffefa}
+.bsurf.g-lines{background:#fffefa repeating-linear-gradient(transparent 0 calc(var(--bu,500px)*.075 - 1px),#cdb98a calc(var(--bu,500px)*.075 - 1px) calc(var(--bu,500px)*.075))}
+#bresize{position:absolute;right:0;bottom:0;width:26px;height:26px;cursor:nwse-resize;z-index:6;background:linear-gradient(135deg,transparent 52%,var(--gold-d) 52% 60%,transparent 60% 72%,var(--gold-d) 72% 80%,transparent 80%)}
+.tbx{font-size:calc(var(--bu,500px)*var(--fs,.06))!important;max-width:calc(var(--bu,500px)*.92)}
+.tbx .fsb{display:none;position:absolute;right:2px;top:-22px;gap:4px}
+.tbx.editing .fsb{display:flex}
+.tbx .fsb b{font:700 13px var(--font-py);background:var(--navy);color:var(--gold);padding:2px 7px;border-radius:6px;cursor:pointer;user-select:none}
+#board.ro .tbx .fsb{display:none}
+.tbx .tx{font-size:20px}
+
+/* ===== Chữ ví dụ to hơn cho học viên ngồi sau ===== */
+.ex .zh,.ex.key .zh{font-size:72px}
+.exlist{gap:14px}
+.exlist.cols .ex .zh,.exlist.cols .ex.key .zh{font-size:62px}
+.exs .e .zh{font-size:60px}
+.exs.xs .e .zh{font-size:50px}
+.two .exs .e .zh{font-size:44px}
+.vocab.hsk .ex .zh{font-size:84px}
+.vocab.hsk.tight .ex .zh{font-size:70px}
+.vocab.tight .ex .zh{font-size:56px}
+.exs.xs .e .zh{font-size:42px}
+.two .exs .e .zh{font-size:38px}
