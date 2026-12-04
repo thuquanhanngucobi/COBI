@@ -607,7 +607,7 @@
     ensureBoard(); loadPinyinLib();
     app.classList.toggle('board-on');
     $('#bBoard').classList.toggle('on', app.classList.contains('board-on'));
-    setTimeout(function () { BD.resize(); BD.emit(true); }, 30);
+    setTimeout(function () { BD.fit(); BD.resize(); BD.emit(true); }, 30);
   }
   function buildBoard(ro) {
     var el = h('aside'); el.id = 'board';
@@ -619,11 +619,11 @@
         '<div class="r2"><label>Cỡ chữ <input type="range" id="bFs" min="3" max="20" step="0.5" value="6" style="width:96px"></label>' +
         '<label>Nét <input type="range" id="bSize" min="2" max="14" value="4" style="width:56px"></label>' +
         '<button class="chip on" id="bPyT" title="Tự thêm pinyin cho chữ Hán gõ vào">Pinyin</button>' +
-        '<button class="chip" id="bGrid">Ô điền: Trắng</button><button class="chip" id="bUndo">↶</button><button class="chip" id="bClear">Xóa hết</button></div></div>') +
+        '<button class="chip" id="bMode" title="Đổi giữa giấy toàn khung và tờ A4 nhỏ kéo thả">Giấy: Toàn khung</button><button class="chip" id="bGrid">Ô điền: Trắng</button><button class="chip" id="bUndo">↶</button><button class="chip" id="bClear">Xóa hết</button></div></div>') +
       '<div class="bsurf" id="bsurf"><canvas></canvas><div class="tl"></div>' + (ro ? '' : '<span id="bresize" title="Kéo để đổi cỡ tờ giấy"></span>') + '</div>';
     $('#main').appendChild(el); el.style.left = '58%'; el.style.top = '9%'; el.style.width = '29%';
     var surf = $('#bsurf', el), cv = $('canvas', surf), ctx = cv.getContext('2d'), tl = $('.tl', surf);
-    var B = { tool: 'text', color: '#173056', size: 4, strokes: [], texts: [], stack: [], live: null, grid: 2, py: true, nid: 1, fs: .06, sel: null };
+    var B = { tool: 'text', color: '#173056', size: 4, strokes: [], texts: [], stack: [], live: null, grid: 2, py: true, nid: 1, fs: .06, sel: null, mode: 'full' };
     var grids = [['g-tian', 'Ô điền: 田字格'], ['g-lines', 'Ô điền: Dòng kẻ'], ['', 'Ô điền: Trắng']];
     var eT = 0, eTimer = null;
 
@@ -642,12 +642,28 @@
       else { ctx.beginPath(); ctx.moveTo(p[from][0] * s, p[from][1] * s); for (var i = from + 1; i < p.length; i++) ctx.lineTo(p[i][0] * s, p[i][1] * s); ctx.stroke(); }
       ctx.restore();
     }
+    function fitFull() {
+      if (B.mode !== 'full') return;
+      var m = $('#main'), top = ro ? 8 : 58;
+      el.classList.add('full'); el.style.top = top + 'px';
+      for (var i = 0; i < 2; i++) {
+        var hh = ro ? 0 : $('#bhead', el).offsetHeight, availH = m.clientHeight - top - hh - 8;
+        var w = Math.max(300, Math.min(m.clientWidth - 12, availH * 16 / 9));
+        el.style.width = w + 'px'; el.style.left = ((m.clientWidth - w) / 2) + 'px';
+      }
+      rs();
+    }
+    function setMode(md) {
+      B.mode = md; el.classList.toggle('full', md === 'full');
+      var b = $('#bMode', el); if (b) b.textContent = md === 'full' ? 'Giấy: Toàn khung' : 'Giấy: A4 nhỏ';
+      if (md === 'full') fitFull(); else { setGeo({ x: .58, y: .09, w: .29 }); rs(); }
+    }
     function geo() { var m = $('#main'); return { x: el.offsetLeft / m.clientWidth, y: el.offsetTop / m.clientHeight, w: el.offsetWidth / m.clientWidth }; }
     function setGeo(g) { el.style.left = (g.x * 100) + '%'; el.style.top = (g.y * 100) + '%'; el.style.width = (g.w * 100) + '%'; }
     function pos(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / B.w, (e.clientY - r.top) / B.w]; }
     function state() {
       return {
-        open: app.classList.contains('board-on'), geo: geo(), grid: B.grid, py: B.py,
+        open: app.classList.contains('board-on'), mode: B.mode, geo: geo(), grid: B.grid, py: B.py,
         strokes: B.strokes, texts: B.texts.map(function (t) { return { id: t.id, x: t.x, y: t.y, html: t.html, color: t.color, fs: t.fs }; })
       };
     }
@@ -666,7 +682,7 @@
     if (!ro) {
       cv.addEventListener('pointerdown', function (e) {
         e.preventDefault();
-        if (B.tool === 'text') { var p0 = pos(e); addText(p0[0], p0[1] - .03, true); return; }
+        if (B.tool === 'text') { var p0 = pos(e); addText(Math.max(0, p0[0] - .01), Math.max(.015, p0[1] - B.fs * .9), true); return; }
         cv.setPointerCapture(e.pointerId);
         B.live = { tool: B.tool, color: B.color, size: B.size, pts: [pos(e)] }; B.strokes.push(B.live); B.stack.push({ s: B.live }); seg(B.live, 0); emit();
       });
@@ -722,9 +738,10 @@
       };
       $('#bClear', el).onclick = function () { B.strokes = []; B.texts = []; B.stack = []; tl.innerHTML = ''; paint(); emit(true); };
       $('#bClose', el).onclick = toggleBoard;
+      $('#bMode', el).onclick = function () { setMode(B.mode === 'full' ? 'a4' : 'full'); emit(true); };
       $('#bFs', el).oninput = function () { var v = +this.value / 100; B.fs = v; if (B.sel && B.texts.indexOf(B.sel) >= 0) { B.sel.fs = v; placeTexts(); } emit(); };
       function dragBoard(e) {
-        if (e.target.closest('button,input,label')) return; e.preventDefault();
+        if (B.mode === 'full' || e.target.closest('button,input,label')) return; e.preventDefault();
         var m = $('#main'), sx = e.clientX, sy = e.clientY, ox = el.offsetLeft, oy = el.offsetTop;
         function mv(ev) {
           var nx = Math.max(-el.offsetWidth * .8, Math.min(m.clientWidth - 80, ox + ev.clientX - sx)), ny = Math.max(56, Math.min(m.clientHeight - 40, oy + ev.clientY - sy));
@@ -743,13 +760,15 @@
       });
       surf.classList.add('t-text'); applyPy(); applyGrid();
     } else { el.classList.add('ro'); }
-    if (window.ResizeObserver) new ResizeObserver(rs).observe(surf);
+    if (window.ResizeObserver) { new ResizeObserver(rs).observe(surf); new ResizeObserver(function () { if (app.classList.contains('board-on')) fitFull(); }).observe($('#main')); }
+    if (!ro) el.classList.add('full');
 
     return {
-      resize: rs, emit: emit, state: state,
+      resize: rs, fit: fitFull, emit: emit, state: state,
       apply: function (s) {            // cửa sổ TV nhận trạng thái bảng từ máy GV
         app.classList.toggle('board-on', !!s.open);
-        setGeo(s.geo || { x: .58, y: .09, w: .29 });
+        B.mode = s.mode || 'a4'; el.classList.toggle('full', B.mode === 'full');
+        if (B.mode === 'full') fitFull(); else setGeo(s.geo || { x: .58, y: .09, w: .29 });
         B.grid = s.grid; applyGrid(); B.py = s.py; applyPy();
         B.strokes = s.strokes; tl.innerHTML = ''; B.texts = [];
         s.texts.forEach(function (d) { var t = { id: d.id, x: d.x, y: d.y, html: d.html, raw: '', color: d.color, fs: d.fs || .06 }; B.texts.push(t); var n = mkNode(t); $('.pv', n).innerHTML = d.html; });
