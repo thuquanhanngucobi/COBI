@@ -486,3 +486,8 @@ body.py-off .zh:not(.keep):not(.flip) .py{width:0}
 #tvLayer:-webkit-full-screen{width:100vw;height:100vh}
 
 .audhint{left:auto!important;right:14px;bottom:auto!important;top:10px;transform:none!important;padding:5px 12px!important;font-size:13px!important;opacity:.75;border-radius:14px!important}
+
+#board.full .bsurf{aspect-ratio:16/9}
+#board.full #bresize{display:none}
+#board.full #bhead{cursor:default}
+#board.full #bmove{cursor:default}
