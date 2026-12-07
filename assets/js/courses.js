@@ -21,7 +21,10 @@ window.COBI_COURSES = {
     sub: 'Luyện thi & giáo trình HSK 3 theo chuẩn mới 3.0',
     lessons: [
       { book: 'HSK 3', no: 14, han: '这本书被别人借走了', title: 'Quyển sách này bị người khác mượn mất rồi', url: 'lessons/hsk3/b14.html' },
-      { book: 'HSK 3', no: 15, han: '我是半个南京人', title: 'Tôi là một nửa người Nam Kinh', url: 'lessons/hsk3/b15.html' }
+      { book: 'HSK 3', no: 15, han: '我是半个南京人', title: 'Em là một nửa người Nam Kinh', url: 'lessons/hsk3/b15.html' },
+       { book: 'HSK 3', no: 16, han: '我听说有的熊猫出国了', title: 'Con nghe nói có gấu trúc đã ra nước ngoài ', url: 'lessons/hsk3/b16.html' }.
+       { book: 'HSK 3', no: 17, han: '我要多向认真的人学习', title: 'Mình phải học hỏi từ những người chăm chỉ', url: 'lessons/hsk3/b17.html' },
+   { book: 'HSK 3', no: 18, han: '我学会了包饺子', title: 'Cháu học được cách gói sủi cảo rồi', url: 'lessons/hsk3/b18.html' }
     ]
   },
   hsk4: {
