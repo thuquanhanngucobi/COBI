@@ -348,10 +348,39 @@
     var sc = Math.min(w / W, hh / H);
     stage.style.transform = 'translate(' + ((w - W * sc) / 2) + 'px,' + ((hh - H * sc) / 2) + 'px) scale(' + sc + ')';
   }
+  function autoFit() {   // tự thu nhỏ khi nội dung slide dài hơn khung (tránh đè lên tiêu đề / tràn ra ngoài)
+    var sl = slides[cur]; if (!sl) return;
+    var ratio = (stage.getBoundingClientRect().width / stage.offsetWidth) || 1;
+    $$('.vc', sl).forEach(function (c) {
+      var z = $('.zh', c); if (!z) return; z.style.fontSize = '';
+      var fs = parseFloat(getComputedStyle(z).fontSize), av = c.clientWidth - 26, n = 0;
+      while (z.scrollWidth > av + 1 && fs > 36 && n++ < 20) { fs -= 4; z.style.fontSize = fs + 'px'; }
+    });
+    $$('.two > *, .matchw > *', sl).forEach(function (c) {
+      if (c.classList.contains('fitbox')) return;
+      if (c.scrollHeight > c.clientHeight + 3 && c.parentElement.clientHeight && c.scrollHeight > c.parentElement.clientHeight + 3) c.classList.add('fitbox');
+    });
+    $$('.vgrid', sl).forEach(function (g) {
+      if (g.classList.contains('fitbox')) return;
+      var top = 1e9, bot = -1e9;
+      Array.prototype.forEach.call(g.children, function (c) { var r = c.getBoundingClientRect(); if (!r.height) return; top = Math.min(top, r.top); bot = Math.max(bot, r.bottom); });
+      if (bot > top && (bot - top) / ratio > g.clientHeight + 3) g.classList.add('fitbox', 'af');
+    });
+    $$('.body', sl).forEach(function (b) {
+      if (b.classList.contains('fitbox') || $('.fitbox', b)) return;
+      var top = 1e9, bot = -1e9;
+      Array.prototype.forEach.call(b.children, function (c) { var r = c.getBoundingClientRect(); if (!r.height) return; if (getComputedStyle(c).position === 'absolute') return; top = Math.min(top, r.top); bot = Math.max(bot, r.bottom); });
+      if (bot < top) return;
+      var bb = b.getBoundingClientRect();
+      if ((bot - top) / ratio > b.clientHeight + 3 || (bb.top - top) / ratio > 3) b.classList.add('fitbox', 'af');
+    });
+  }
   function refit() {   // thu nhỏ vùng .fitbox cho vừa slide (bài khóa dài): tìm hệ số lớn nhất mà nội dung vẫn vừa khung
+    autoFit();
     $$('.fitbox', slides[cur]).forEach(function (b) {
       var par = b.parentElement; b.style.transform = 'none';
-      b.style.width = ''; var avail = par.clientHeight - b.offsetTop, pw = b.offsetWidth;
+      b.style.width = ''; var after = 0; for (var nx = b.nextElementSibling; nx; nx = nx.nextElementSibling) { if (getComputedStyle(nx).position !== 'absolute') after += (nx.offsetHeight || 64) + 16; }
+      var avail = par.clientHeight - b.offsetTop - after, pw = b.offsetWidth;
       function fits(s) { b.style.width = (pw / s) + 'px'; return Math.max(b.offsetHeight, b.scrollHeight) * s <= avail + 1; }
       var lo = .4, hi = 1, s = 1;
       if (fits(1)) { s = 1; }
