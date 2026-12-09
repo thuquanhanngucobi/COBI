@@ -491,3 +491,8 @@ body.py-off .zh:not(.keep):not(.flip) .py{width:0}
 #board.full #bresize{display:none}
 #board.full #bhead{cursor:default}
 #board.full #bmove{cursor:default}
+
+.vc .zh{flex-wrap:nowrap;white-space:nowrap}
+.body.af{justify-content:flex-start!important}
+.vgrid.af{align-content:flex-start;justify-content:center}
+.two>*,.matchw>*{min-height:0;max-height:100%}
