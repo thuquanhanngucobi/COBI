@@ -21,11 +21,24 @@ window.COBI_COURSES = {
     han: '三',
     sub: 'Luyện thi & giáo trình HSK 3 theo chuẩn mới 3.0',
     lessons: [
-      { book: 'HSK 3', no: 14, han: '这本书被别人借走了', title: 'Quyển sách này bị người khác mượn mất rồi', url: 'lessons/hsk3/b14.html' },
+      { book: 'HSK 3', no: 01, han: '我们去机场接你们。', title: 'Quyển sách này bị người khác mượn mất rồi', url: 'lessons/hsk3/b01.html' },
+       { book: 'HSK 3', no: 02, han: '你们想吃什么就点什么', title: 'Quyển sách này bị người khác mượn mất rồi', url: 'lessons/hsk3/b02.html' },
+       { book: 'HSK 3', no: 03, han: '这个小区挺好的。', title: 'Quyển sách này bị người khác mượn mất rồi', url: 'lessons/hsk3/b03.html' },
+       { book: 'HSK 3', no: 04, han: '这家宾馆跟别的都不一样', title: 'Quyển sách này bị người khác mượn mất rồi', url: 'lessons/hsk3/b04.html' },
+       { book: 'HSK 3', no: 05, han: '这样的照片才好看', title: 'Quyển sách này bị người khác mượn mất rồi', url: 'lessons/hsk3/b05.html' },
+       { book: 'HSK 3', no: 06, han: '高铁上还可以点外卖', title: 'Quyển sách này bị người khác mượn mất rồi', url: 'lessons/hsk3/b06.html' },
+       { book: 'HSK 3', no: 07, han: '那条裙子比短裤更好看', title: 'Quyển sách này bị người khác mượn mất rồi', url: 'lessons/hsk3/b07.html' },
+       { book: 'HSK 3', no: 08, han: '今天我出院了', title: 'Quyển sách này bị người khác mượn mất rồi', url: 'lessons/hsk3/b08.html' },
+       { book: 'HSK 3', no: 09, han: '打不好没关系', title: 'Quyển sách này bị người khác mượn mất rồi', url: 'lessons/hsk3/b09.html' },
+       { book: 'HSK 3', no: 10, han: '你明天再把书还给我', title: 'Quyển sách này bị người khác mượn mất rồi', url: 'lessons/hsk3/b10.html' },
+       { book: 'HSK 3', no: 11, han: '看来我没办法解决这个问题', title: 'Quyển sách này bị người khác mượn mất rồi', url: 'lessons/hsk3/b11.html' },
+       { book: 'HSK 3', no: 12, han: '这个季节天气变化很快', title: 'Quyển sách này bị người khác mượn mất rồi', url: 'lessons/hsk3/b12.html' },
+       { book: 'HSK 3', no: 13, han: '我的新邻居来自英国', title: 'Quyển sách này bị người khác mượn mất rồi', url: 'lessons/hsk3/b13.html' },
+       { book: 'HSK 3', no: 14, han: '这本书被别人借走了', title: 'Quyển sách này bị người khác mượn mất rồi', url: 'lessons/hsk3/b14.html' },
       { book: 'HSK 3', no: 15, han: '我是半个南京人', title: 'Em là một nửa người Nam Kinh', url: 'lessons/hsk3/b15.html' },
        { book: 'HSK 3', no: 16, han: '我听说有的熊猫出国了', title: 'Con nghe nói có gấu trúc đã ra nước ngoài ', url: 'lessons/hsk3/b16.html' },
        { book: 'HSK 3', no: 17, han: '我要多向认真的人学习', title: 'Mình phải học hỏi từ những người chăm chỉ', url: 'lessons/hsk3/b17.html' },
-   { book: 'HSK 3', no: 18, han: '我学会了包饺子', title: 'Cháu học được cách gói sủi cảo rồi', url: 'lessons/hsk3/b18.html' }
+       { book: 'HSK 3', no: 18, han: '我学会了包饺子', title: 'Cháu học được cách gói sủi cảo rồi', url: 'lessons/hsk3/b18.html' }
     ]
   },
   hsk4: {
